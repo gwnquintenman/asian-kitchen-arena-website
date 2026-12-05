@@ -29,6 +29,71 @@ const halal = ['halal-kip'];
 
 export const categorieen = [
   {
+    id: 'soepen',
+    soort: 'lijst',
+    naam: { nl: 'Soepen', en: 'Soups' },
+    intro: null,
+    groepen: [
+      {
+        titel: { nl: 'Noedelsoep, een hele maaltijd', en: 'Noodle soup, a full meal' },
+        gerechten: [
+          gerecht('41', 14.5, 'Wonton-noedelsoep', 'Wonton noodle soup', {
+            inhoud: { nl: 'Met noedels en wontons gevuld met varkensvlees.', en: 'With noodles and wontons filled with pork.' },
+            labels: ['varkensvlees'],
+          }),
+          gerecht('43', 17.5, 'Char siu-noedelsoep', 'Char siu noodle soup', {
+            inhoud: { nl: 'Met noedels en char siu (geroosterd varkensvlees).', en: 'With noodles and char siu (roasted pork).' },
+            labels: ['varkensvlees'],
+          }),
+          gerecht('44', 19.5, 'Pekingeend-noedelsoep', 'Peking duck noodle soup', {
+            inhoud: { nl: 'Met noedels en Pekingeend.', en: 'With noodles and Peking duck.' },
+          }),
+        ],
+        noot: { nl: 'Vegetarische noedelsoep: nr. 46 bij Vegetarisch.', en: 'Vegetarian noodle soup: no. 46 under Vegetarian.' },
+      },
+      {
+        titel: { nl: 'Kleine soep, vooraf of erbij', en: 'Small soup, as a starter or on the side' },
+        gerechten: [
+          gerecht('5', 5.5, 'Kippensoep', 'Chicken soup', { labels: ['halal-kip'] }),
+          gerecht('6', 5.5, 'Groentesoep', 'Vegetable soup', { labels: ['vegetarisch'] }),
+          gerecht('7', 6.5, 'Wontonsoep', 'Wonton soup', {
+            inhoud: { nl: 'Heldere bouillon met wontons gevuld met varkensvlees.', en: 'Clear broth with wontons filled with pork.' },
+            labels: ['varkensvlees'],
+          }),
+        ],
+      },
+    ],
+  },
+
+  {
+    id: 'bites',
+    soort: 'lijst',
+    naam: { nl: 'Bites', en: 'Bites' },
+    intro: { nl: 'Kleine gerechten, om te delen of vooraf.', en: 'Small dishes, to share or as a starter.' },
+    gerechten: [
+      gerecht('9', 6.0, 'Kipsaté', 'Chicken satay', {
+        inhoud: { nl: '3 spiezen.', en: '3 skewers.' },
+        labels: ['halal-kip'],
+      }),
+      gerecht('11', 6.0, 'Gestoomde kipdumplings (siu mai)', 'Steamed chicken dumplings (siu mai)', {
+        inhoud: { nl: '4 stuks.', en: '4 pieces.' },
+        labels: ['halal-kip'],
+      }),
+      gerecht('12', 6.0, 'Gefrituurde kipdumplings (siu mai)', 'Fried chicken dumplings (siu mai)', {
+        inhoud: { nl: '4 stuks.', en: '4 pieces.' },
+        labels: ['halal-kip'],
+      }),
+      gerecht('13', 5.0, "Mini-loempia's", 'Mini spring rolls', {
+        inhoud: { nl: '6 stuks.', en: '6 pieces.' },
+        labels: ['vegetarisch'],
+      }),
+      gerecht('14', 5.5, 'Krokante garnalen', 'Crispy shrimp', {
+        inhoud: { nl: '2 stuks.', en: '2 pieces.' },
+      }),
+    ],
+  },
+
+  {
     id: 'noedels-nasi',
     soort: 'lijst',
     naam: { nl: 'Noedels & nasi', en: 'Noodles & fried rice' },
@@ -152,43 +217,6 @@ export const categorieen = [
   },
 
   {
-    id: 'soepen',
-    soort: 'lijst',
-    naam: { nl: 'Soepen', en: 'Soups' },
-    intro: null,
-    groepen: [
-      {
-        titel: { nl: 'Noedelsoep, een hele maaltijd', en: 'Noodle soup, a full meal' },
-        gerechten: [
-          gerecht('41', 14.5, 'Wonton-noedelsoep', 'Wonton noodle soup', {
-            inhoud: { nl: 'Met noedels en wontons gevuld met varkensvlees.', en: 'With noodles and wontons filled with pork.' },
-            labels: ['varkensvlees'],
-          }),
-          gerecht('43', 17.5, 'Char siu-noedelsoep', 'Char siu noodle soup', {
-            inhoud: { nl: 'Met noedels en char siu (geroosterd varkensvlees).', en: 'With noodles and char siu (roasted pork).' },
-            labels: ['varkensvlees'],
-          }),
-          gerecht('44', 19.5, 'Pekingeend-noedelsoep', 'Peking duck noodle soup', {
-            inhoud: { nl: 'Met noedels en Pekingeend.', en: 'With noodles and Peking duck.' },
-          }),
-        ],
-        noot: { nl: 'Vegetarische noedelsoep: nr. 46 bij Vegetarisch.', en: 'Vegetarian noodle soup: no. 46 under Vegetarian.' },
-      },
-      {
-        titel: { nl: 'Kleine soep, vooraf of erbij', en: 'Small soup, as a starter or on the side' },
-        gerechten: [
-          gerecht('5', 5.5, 'Kippensoep', 'Chicken soup', { labels: ['halal-kip'] }),
-          gerecht('6', 5.5, 'Groentesoep', 'Vegetable soup', { labels: ['vegetarisch'] }),
-          gerecht('7', 6.5, 'Wontonsoep', 'Wonton soup', {
-            inhoud: { nl: 'Heldere bouillon met wontons gevuld met varkensvlees.', en: 'Clear broth with wontons filled with pork.' },
-            labels: ['varkensvlees'],
-          }),
-        ],
-      },
-    ],
-  },
-
-  {
     id: 'vegetarisch',
     soort: 'lijst',
     naam: { nl: 'Vegetarisch', en: 'Vegetarian' },
@@ -213,34 +241,6 @@ export const categorieen = [
       gerecht('46', 16.0, 'Noedelsoep met groenten', 'Mixed vegetable noodle soup', {
         inhoud: { nl: 'Maaltijdsoep met noedels en gemengde groenten.', en: 'A meal-size soup with noodles and mixed vegetables.' },
         labels: ['vegetarisch'],
-      }),
-    ],
-  },
-
-  {
-    id: 'bites',
-    soort: 'lijst',
-    naam: { nl: 'Bites', en: 'Bites' },
-    intro: { nl: 'Kleine gerechten, om te delen of vooraf.', en: 'Small dishes, to share or as a starter.' },
-    gerechten: [
-      gerecht('9', 6.0, 'Kipsaté', 'Chicken satay', {
-        inhoud: { nl: '3 spiezen.', en: '3 skewers.' },
-        labels: ['halal-kip'],
-      }),
-      gerecht('11', 6.0, 'Gestoomde kipdumplings (siu mai)', 'Steamed chicken dumplings (siu mai)', {
-        inhoud: { nl: '4 stuks.', en: '4 pieces.' },
-        labels: ['halal-kip'],
-      }),
-      gerecht('12', 6.0, 'Gefrituurde kipdumplings (siu mai)', 'Fried chicken dumplings (siu mai)', {
-        inhoud: { nl: '4 stuks.', en: '4 pieces.' },
-        labels: ['halal-kip'],
-      }),
-      gerecht('13', 5.0, "Mini-loempia's", 'Mini spring rolls', {
-        inhoud: { nl: '6 stuks.', en: '6 pieces.' },
-        labels: ['vegetarisch'],
-      }),
-      gerecht('14', 5.5, 'Krokante garnalen', 'Crispy shrimp', {
-        inhoud: { nl: '2 stuks.', en: '2 pieces.' },
       }),
     ],
   },
