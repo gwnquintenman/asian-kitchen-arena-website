@@ -128,7 +128,10 @@ for (const taal of ['nl', 'en']) {
   // 21:00 mag alleen als keukentijd voorkomen, nooit als sluitingstijd van de zaak (die is 21:15)
   const zonderKeuken = html.replace(/<script type="application\/json" id="pagina-data">[\s\S]*?<\/script>/, '').replace(/<span data-keuken>[^<]*<\/span>/, '');
   if (zonderKeuken.includes('21:00')) fout(`[${taal}] 21:00 staat op de site als sluitingstijd (de zaak sluit 21:15; alleen de keuken om 21:00)`);
-  ok.push(`[${taal}] keuken sluit ma–za 21:00 en zo 20:30, alleen bij de keukentijd`);
+  const keukenNoot = html.match(/<p class="tijden__keuken">([^<]*)<\/p>/);
+  const kwartier = taal === 'nl' ? 'een kwartier voor sluitingstijd' : '15 minutes before closing time';
+  if (!keukenNoot || !keukenNoot[1].includes(kwartier)) fout(`[${taal}] bij openingstijden ontbreekt dat de keuken ${kwartier} sluit`);
+  ok.push(`[${taal}] keuken sluit ma–za 21:00 en zo 20:30 (een kwartier voor sluitingstijd), 21:00 alleen bij de keukentijd`);
   ok.push(`[${taal}] ${tel.length} tel-links naar +31203657971, adres, routelink en openingstijden kloppen`);
 
   // verboden onderdelen en beweringen die de zaak niet heeft bevestigd

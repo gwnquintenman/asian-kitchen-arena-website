@@ -985,6 +985,10 @@ h2 {
   font-size: 0.95rem;
   color: var(--grijs-op-donker);
 }
+.tijden__keuken {
+  margin-top: 0.9rem;
+  color: var(--grijs-op-donker);
+}
 .tijden__vandaag {
   display: none;
 }

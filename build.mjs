@@ -47,6 +47,10 @@ for (const regel of gegevens.openingstijden) {
   if (!/^\d\d:\d\d$/.test(regel.open) || !/^\d\d:\d\d$/.test(regel.dicht)) fouten.push('openingstijden: gebruik uu:mm, bijv. 11:30');
   if (regel.keuken && !/^\d\d:\d\d$/.test(regel.keuken)) fouten.push('openingstijden: keuken als uu:mm, bijv. 21:00');
   if (regel.keuken && regel.keuken > regel.dicht) fouten.push(`openingstijden: keuken (${regel.keuken}) sluit na de zaak (${regel.dicht})`);
+  const minuten = (u) => Number(u.slice(0, 2)) * 60 + Number(u.slice(3, 5));
+  if (regel.keuken && minuten(regel.dicht) - minuten(regel.keuken) !== 15) {
+    fouten.push(`openingstijden: keuken ${regel.keuken} is geen kwartier voor ${regel.dicht}; pas dan ook tijden.keukenNoot in teksten.mjs aan`);
+  }
 }
 if (fouten.length) {
   console.error('\nDe website is NIET gebouwd. Los eerst dit op:\n');
@@ -352,6 +356,7 @@ function tijdenHtml(taal) {
     <div>
       <h3>${esc(t.tijdenTitel[taal])}</h3>
       <table class="tijden__tabel"><caption class="vh">${esc(t.tijdenTitel[taal])}</caption><tbody>${rijen}</tbody></table>
+      ${gegevens.openingstijden.some((r) => r.keuken) ? `<p class="tijden__keuken">${esc(t.keukenNoot[taal])}</p>` : ''}
     </div>
     <div class="tijden__adres">
       <h3>${esc(t.adresTitel[taal])}</h3>

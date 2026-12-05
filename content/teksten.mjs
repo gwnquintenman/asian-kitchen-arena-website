@@ -159,6 +159,8 @@ export default {
   tijden: {
     titel: { nl: 'Openingstijden en adres', en: 'Opening hours and address' },
     tijdenTitel: { nl: 'Openingstijden', en: 'Opening hours' },
+    // onder de tabel; klopt alleen als 'keuken' in gegevens.mjs 15 minuten voor 'dicht' ligt (de bouw controleert dat)
+    keukenNoot: { nl: 'De keuken sluit een kwartier voor sluitingstijd.', en: 'The kitchen closes 15 minutes before closing time.' },
     adresTitel: { nl: 'Hier vind je ons', en: 'Where to find us' },
     routeKnop: { nl: 'Route plannen', en: 'Get directions' },
     belTitel: { nl: 'Bellen', en: 'Phone' },

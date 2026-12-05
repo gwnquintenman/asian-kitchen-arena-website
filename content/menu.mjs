@@ -193,8 +193,8 @@ export const categorieen = [
     soort: 'lijst',
     naam: { nl: 'Vegetarisch', en: 'Vegetarian' },
     intro: {
-      nl: 'Vegetarisch volgens onze menukaart. Dat is niet hetzelfde als veganistisch.',
-      en: 'Vegetarian according to our menu. That is not the same as vegan.',
+      nl: 'Vegetarisch volgens onze menukaart. Dat is niet hetzelfde als veganistisch. Nr. 39 en 40 kunnen ook zonder ei, zeg het erbij als je belt.',
+      en: 'Vegetarian according to our menu. That is not the same as vegan. No. 39 and 40 can also be made without egg, just tell us when you call.',
     },
     rijstRuilen: ['37'],
     gerechten: [
