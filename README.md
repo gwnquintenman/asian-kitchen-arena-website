@@ -53,18 +53,43 @@ Nodig: Node.js (staat al op deze computer). Er hoeft verder niets geïnstalleerd
 
 Doe dit pas als de preview is goedgekeurd.
 
-1. Maak eerst een back-up: download de huidige map `/Arena/` van de hosting (via FTP of het
-   beheerpaneel van de hosting) en bewaar die.
-2. Upload de **inhoud** van de map `site/` naar `/Arena/` op de hosting (dus `index.html`,
-   `en/`, `assets/`, `images/`, `fonts/`, `robots.txt` en `sitemap.xml`).
-3. **Hernoem de oude `index.php`** in `/Arena/` naar bijvoorbeeld `index-oud.php`. De huidige site
-   draait op dat bestand (Apache met PHP); blijft het staan, dan kan de server de oude pagina
-   blijven tonen in plaats van de nieuwe `index.html`.
-4. Laat de map `images/` staan: daar staan dan oude en nieuwe plaatjes naast elkaar. De oude
-   mappen `css/` en `js/` mogen later weg.
-5. Open https://www.asiankitchen.nl/Arena/ op je telefoon en controleer: menu, belknop,
-   routeknop, taalwissel. Ging er iets mis, zet dan de back-up terug en hernoem
-   `index-oud.php` weer naar `index.php`.
+asiankitchen.nl staat bij **one.com**. Op de hosting staan naast elkaar:
+- de hoofdpagina (losse bestanden en de mappen `css`, `js`, `images`): **niet aanraken**;
+- de map `Munt`: de vestiging Vijzelstraat/Muntplein: **niet aanraken**;
+- de map `Arena`: alleen deze wordt vervangen.
+
+De nieuwe site gebruikt alleen bestanden in zijn eigen map. De hoofdpagina en Vijzel blijven
+dus precies hetzelfde. De link "Arena" op de hoofdpagina (`Arena/#!/Home`) komt gewoon
+bovenaan de nieuwe pagina uit.
+
+Werkwijze: eerst de nieuwe site naast de oude zetten, testen, en dan twee mappen van naam
+wisselen. Zo is de Arena-pagina geen moment kapot en kun je altijd terug.
+
+1. Log in bij one.com en open **Bestandsbeheer / File Manager**
+   (https://filemanager.one.com/). Je ziet de mappen `Arena` en `Munt`.
+2. **Back-up:** selecteer de map `Arena` en download die naar je computer. Bewaar het
+   zip-bestand goed.
+3. Maak naast `Arena` en `Munt` een nieuwe map **`Arena-nieuw`**.
+4. Open `Arena-nieuw`, upload `pakket/upload-naar-hosting-Arena.zip` en pak het zip-bestand daar
+   uit. Daarna kan het zip-bestand op de server weg.
+   Controleer: in `Arena-nieuw` staan nu **direct** `index.html`, `en`, `assets`, `fonts`,
+   `images`, `robots.txt` en `sitemap.xml`. Staan ze in nog een extra map daaronder, verplaats
+   ze dan een niveau omhoog.
+5. **Test** https://www.asiankitchen.nl/Arena-nieuw/ op je telefoon: menu, tabbladen,
+   belknop, routeknop, EN/NL-wissel. Alles moet werken (de oude site staat nog gewoon online).
+6. **Wissel:** hernoem `Arena` naar `Arena-oud`, en daarna `Arena-nieuw` naar **`Arena`**
+   (met hoofdletter A, precies zo; `arena` met kleine a werkt niet).
+7. Open https://www.asiankitchen.nl/Arena/ en de hoofdpagina https://www.asiankitchen.nl/
+   (klik op Arena) en ook de Vijzel-pagina (klik op Muntplein). Ververs met Ctrl+F5 of open
+   op de telefoon een nieuw tabblad.
+8. Iets mis? Hernoem terug: `Arena` → `Arena-nieuw` en `Arena-oud` → `Arena`. Dan staat de
+   oude site er meteen weer.
+9. Alles goed? Verwijder na een paar dagen de map `Arena-oud` (de back-up staat op je
+   computer). Zolang die map er staat, is de oude site nog te vinden op `/Arena-oud/`.
+
+Geen Bestandsbeheer of lukt uitpakken niet? Pak het zip-bestand dan op je computer uit en zet
+de bestanden met FileZilla (SFTP, inloggegevens staan in het one.com-beheer) in `Arena-nieuw`.
+Of vraag de webbouwer/one.com om stap 3 t/m 6 te doen met dit zip-bestand.
 
 Komt de site op een ander adres dan `https://www.asiankitchen.nl/Arena/`? Pas dan
 `websiteUrl` aan in `content/gegevens.mjs` en dubbelklik `bouw.cmd` voordat je uploadt.
