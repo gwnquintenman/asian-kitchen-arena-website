@@ -94,23 +94,9 @@ export default {
       en: 'For main dishes. Just mention them when you call.',
     },
     vervangenTitel: { nl: 'Ruilen', en: 'Swap' },
-    vervangenUitleg: {
-      nl: 'Je krijgt dit in plaats van de witte rijst, niet erbij.',
-      en: 'You get this instead of the white rice, not on top of it.',
-    },
+    // geen uitlegzin onder Ruilen en geen rekenvoorbeeld (eigenaar, 2026-12-05): de regels zeggen het al.
     erbijTitel: { nl: 'Extra portie erbij', en: 'Extra portion' },
     erbijUitleg: { nl: 'Een extra portie bovenop je gerecht.', en: 'An extra portion on top of your dish.' },
-    voorbeeldTitel: { nl: 'Zo reken je het uit', en: 'How it adds up' },
-    voorbeelden: {
-      nl: [
-        'Nr. 19 met nasi in plaats van witte rijst: {p19} + {ruil} = {som1}',
-        'Nr. 19 met een extra portie witte rijst: {p19} + {rijst} = {som2}',
-      ],
-      en: [
-        'No. 19 with egg fried rice instead of white rice: {p19} + {ruil} = {som1}',
-        'No. 19 with an extra portion of white rice: {p19} + {rijst} = {som2}',
-      ],
-    },
     twijfel: {
       nl: 'Twijfel je of iets kan bij jouw gerecht? Vraag het als je belt.',
       en: 'Not sure if something works with your dish? Ask us when you call.',

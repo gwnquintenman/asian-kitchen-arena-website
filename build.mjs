@@ -208,23 +208,11 @@ function extrasHtml(c, taal) {
   const e = teksten.extras;
   const rij = (x) =>
     `<li class="extra"><span class="extra__naam">${esc(x.naam[taal])}</span><span class="rij__stip" aria-hidden="true"></span><span class="extra__prijs">+ ${prijs(x.prijs, taal)}</span></li>`;
-  const p19 = alleGerechten(taal).find((g) => g.nr === '19').prijs;
-  const ruil = c.vervangen[0].prijs;
-  const rijst = c.erbij.find((x) => x.sleutel === 'witte-rijst').prijs;
-  const voorbeelden = e.voorbeelden[taal].map((v) =>
-    vul(v, {
-      p19: prijs(p19, taal),
-      ruil: prijs(ruil, taal),
-      rijst: prijs(rijst, taal),
-      som1: prijs(p19 + ruil, taal),
-      som2: prijs(p19 + rijst, taal),
-    }),
-  );
   return `<p class="paneel__intro">${esc(e.intro[taal])}</p>
 <div class="extras">
   <div class="extras__blok extras__blok--ruil">
     <h4 class="extras__titel">${esc(e.vervangenTitel[taal])}</h4>
-    <p class="extras__uitleg">${esc(e.vervangenUitleg[taal])}</p>
+    ${e.vervangenUitleg ? `<p class="extras__uitleg">${esc(e.vervangenUitleg[taal])}</p>` : ''}
     <ul class="extras__lijst">${c.vervangen.map(rij).join('')}</ul>
   </div>
   <div class="extras__blok">
@@ -232,10 +220,6 @@ function extrasHtml(c, taal) {
     <p class="extras__uitleg">${esc(e.erbijUitleg[taal])}</p>
     <ul class="extras__lijst">${c.erbij.map(rij).join('')}</ul>
   </div>
-</div>
-<div class="som">
-  <p class="som__titel">${esc(e.voorbeeldTitel[taal])}</p>
-  <ul>${voorbeelden.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
 </div>
 <p class="paneel__noot">${esc(e.twijfel[taal])}</p>`;
 }

@@ -881,25 +881,6 @@ h2 {
 .extras__lijst--dranken .extra:first-child {
   border-top: 0;
 }
-.som {
-  margin-top: 1.25rem;
-  padding: 1rem 1.1rem;
-  background: var(--wit);
-  border-radius: 8px;
-  border: 1px solid var(--lijn);
-}
-.som__titel {
-  font: 700 1.25rem/1 var(--kop);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-.som ul {
-  margin-top: 0.5rem;
-  display: grid;
-  gap: 0.3rem;
-  font-variant-numeric: tabular-nums;
-}
-
 /* ---------- afhalen ---------- */
 
 .afhalen__in {
