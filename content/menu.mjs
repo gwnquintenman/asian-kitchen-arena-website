@@ -201,8 +201,8 @@ export const categorieen = [
       }),
       gerecht('17', 16.0, 'Noedels Singapore', 'Singapore noodles', {
         inhoud: {
-          nl: 'Noedels met char siu (geroosterd varkensvlees) en garnalen in kerriesaus.',
-          en: 'Noodles with char siu (roasted pork) and shrimp in curry sauce.',
+          nl: 'Noedels met kerriesmaak, char siu (geroosterd varkensvlees) en garnalen.',
+          en: 'Curry-flavoured noodles with char siu (roasted pork) and shrimp.',
         },
         labels: ['varkensvlees'],
       }),
