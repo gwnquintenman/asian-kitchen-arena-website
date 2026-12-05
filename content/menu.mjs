@@ -35,6 +35,17 @@ export const categorieen = [
     intro: null,
     groepen: [
       {
+        titel: { nl: 'Kleine soep, vooraf of erbij', en: 'Small soup, as a starter or on the side' },
+        gerechten: [
+          gerecht('5', 5.5, 'Kippensoep', 'Chicken soup', { labels: ['halal-kip'] }),
+          gerecht('6', 5.5, 'Groentesoep', 'Vegetable soup', { labels: ['vegetarisch'] }),
+          gerecht('7', 6.5, 'Wontonsoep', 'Wonton soup', {
+            inhoud: { nl: 'Heldere bouillon met wontons gevuld met varkensvlees.', en: 'Clear broth with wontons filled with pork.' },
+            labels: ['varkensvlees'],
+          }),
+        ],
+      },
+      {
         titel: { nl: 'Noedelsoep, een hele maaltijd', en: 'Noodle soup, a full meal' },
         gerechten: [
           gerecht('41', 14.5, 'Wonton-noedelsoep', 'Wonton noodle soup', {
@@ -50,17 +61,6 @@ export const categorieen = [
           }),
         ],
         noot: { nl: 'Vegetarische noedelsoep: nr. 46 bij Vegetarisch.', en: 'Vegetarian noodle soup: no. 46 under Vegetarian.' },
-      },
-      {
-        titel: { nl: 'Kleine soep, vooraf of erbij', en: 'Small soup, as a starter or on the side' },
-        gerechten: [
-          gerecht('5', 5.5, 'Kippensoep', 'Chicken soup', { labels: ['halal-kip'] }),
-          gerecht('6', 5.5, 'Groentesoep', 'Vegetable soup', { labels: ['vegetarisch'] }),
-          gerecht('7', 6.5, 'Wontonsoep', 'Wonton soup', {
-            inhoud: { nl: 'Heldere bouillon met wontons gevuld met varkensvlees.', en: 'Clear broth with wontons filled with pork.' },
-            labels: ['varkensvlees'],
-          }),
-        ],
       },
     ],
   },
