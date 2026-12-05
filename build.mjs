@@ -1,6 +1,9 @@
-// Bouwt de website in de map site/ uit content/ en src/.
-//   node build.mjs                    -> site/ (voor de echte website)
-//   node build.mjs --preview          -> zelfde, maar zoekmachines mogen hem niet opnemen
+// Bouwt de website uit content/ en src/:
+//   site/             = de Arena-site (op de hosting: map Arena)
+//   site-hoofdpagina/ = de hoofdpagina asiankitchen.nl (op de hosting: de hoofdmap, naast Arena en Munt)
+//   node build.mjs                    -> site/ en site-hoofdpagina/ (voor de echte website)
+//   node build.mjs --preview          -> zelfde, maar zoekmachines mogen hem niet opnemen;
+//                                        de hoofdpagina komt dan in <out>/hoofdpagina/
 //   node build.mjs --out map          -> naar een andere map bouwen
 //   node build.mjs --url https://...  -> ander webadres voor zoekmachines en deel-links
 // Geen extra pakketten nodig: alleen Node.js.
@@ -19,7 +22,13 @@ const args = process.argv.slice(2);
 const PREVIEW = args.includes('--preview');
 const argWaarde = (naam) => (args.includes(naam) ? args[args.indexOf(naam) + 1] : null);
 const OUT = path.resolve(ROOT, argWaarde('--out') ?? 'site');
+const ECHTE_HOOFD_URL = gegevens.hoofdUrl;
 if (argWaarde('--url')) gegevens.websiteUrl = argWaarde('--url');
+// Hoofdpagina: op de echte hosting staat Arena in de map Arena/ naast de hoofdpagina.
+// In de preview staat de Arena-site in de bovenste map en de hoofdpagina in hoofdpagina/.
+const OUT_HOOFD = PREVIEW ? path.join(OUT, 'hoofdpagina') : path.resolve(ROOT, 'site-hoofdpagina');
+const NAAR_ARENA = PREVIEW ? '../' : 'Arena/';
+if (PREVIEW) gegevens.hoofdUrl = `${gegevens.websiteUrl}hoofdpagina/`;
 const TALEN = ['nl', 'en'];
 const DAGEN = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'];
 
@@ -119,6 +128,7 @@ const icon = {
   peper: '<svg class="i i--peper" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 6.2c1.6.2 3 1.6 3.1 3.4.3 4.6-5.4 11-13.6 11.9-1 .1-1.2-1.1-.3-1.4 5.3-1.9 7.6-6.3 8.4-10.7.3-1.9 1.1-3.4 2.4-3.2z" fill="currentColor"/><path d="M16 6.3c.1-1.6.9-2.9 2.6-3.5" fill="none" stroke="#2f7a3b" stroke-width="1.8" stroke-linecap="round"/></svg>',
   blad: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 9.5 4 16c0 1.4.3 2.6.8 3.6C7 13 11 10 15 8.5c-4 2.3-7 6-8.6 11.2 1 .5 2.1.8 3.4.8C16.5 20.5 20 14 20 4z" fill="currentColor"/></svg>',
   halal: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12.3 2.6 2.6L16.2 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  naar: '<svg class="i i--naar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   plus: '<svg class="i i--plus"viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
 };
 
@@ -513,6 +523,116 @@ ${main}
 `;
 }
 
+// ---------- hoofdpagina asiankitchen.nl ----------
+// Gebruikt de stijl, letters en foto's uit de Arena-map; zelf alleen index.html en en/index.html.
+
+function hoofdPagina(taal) {
+  const h = teksten.hoofd;
+  const pre = taal === 'nl' ? '' : '../';
+  const arena = `${pre}${NAAR_ARENA}`; // map met de Arena-site, gezien vanaf deze pagina
+  const arenaPagina = taal === 'nl' ? arena : `${arena}en/`;
+  // Vijzel-pagina: op de echte hosting naast de hoofdpagina; in de preview de echte pagina online
+  const vijzelLink = PREVIEW ? `${ECHTE_HOOFD_URL}${gegevens.vijzel.pagina}` : `${pre}${gegevens.vijzel.pagina}`;
+  const anderPad = taal === 'nl' ? 'en/' : '../';
+  const ander = taal === 'nl' ? 'en' : 'nl';
+  const url = taal === 'nl' ? gegevens.hoofdUrl : `${gegevens.hoofdUrl}en/`;
+  const v = gegevens.vijzel;
+  const voorheen = gegevens.adres.voorheen ? `<span class="adres__voorheen">(${esc(gegevens.adres.voorheen[taal])})</span>` : '';
+  const ld = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Asian Kitchen',
+    url: gegevens.hoofdUrl,
+    logo: `${gegevens.websiteUrl}images/icon-512.png`,
+  }).replace(/</g, '\\u003c');
+
+  return `<!doctype html>
+<html lang="${taal}" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(h.titel[taal])}</title>
+<meta name="description" content="${esc(h.beschrijving[taal])}">
+${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="nl" href="${gegevens.hoofdUrl}">
+<link rel="alternate" hreflang="en" href="${gegevens.hoofdUrl}en/">
+<link rel="alternate" hreflang="x-default" href="${gegevens.hoofdUrl}">
+<meta name="theme-color" content="#141110">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Asian Kitchen">
+<meta property="og:description" content="${esc(h.beschrijving[taal])}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${gegevens.websiteUrl}images/deelafbeelding.jpg">
+<meta property="og:locale" content="${taal === 'nl' ? 'nl_NL' : 'en_GB'}">
+<link rel="icon" type="image/png" sizes="48x48" href="${arena}images/favicon-48.png">
+<link rel="apple-touch-icon" href="${arena}images/apple-touch-icon.png">
+<link rel="preload" href="${arena}fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${arena}fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${arena}assets/styles.css?v=${versie}">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<script type="application/ld+json">${ld}</script>
+</head>
+<body>
+<a class="overslaan" href="#vestigingen">${esc(h.overslaan[taal])}</a>
+<header class="kop">
+  <div class="wrap kop__in">
+    <a class="merk" href="./"><img src="${arena}images/woordmerk.png" alt="Asian Kitchen" width="414" height="75"></a>
+    <a class="kop__taal" href="${anderPad}" hreflang="${ander}" lang="${ander}"><span class="vh">${esc(teksten.taalWissel[taal])}: </span>${ander.toUpperCase()}</a>
+  </div>
+</header>
+
+<main>
+<section class="hero hoofd" aria-labelledby="h-hoofd">
+<div class="wrap hoofd__in">
+  <div class="hoofd__kop">
+    <h1 id="h-hoofd">${esc(h.kop[taal])}</h1>
+    <p class="hero__lead">${esc(h.lead[taal])}</p>
+  </div>
+  <img class="hoofd__foto" src="${arena}images/nr-40-groot.webp" width="661" height="526" alt="${esc(h.fotoAlt[taal])}" decoding="async">
+  <div class="vestigingen" id="vestigingen">
+    <article class="vestiging" aria-labelledby="h-arena">
+      <h2 id="h-arena">Arena</h2>
+      <p class="vestiging__adres">${esc(gegevens.adres.straat)}<br>${esc(gegevens.adres.postcode)} ${esc(gegevens.adres.plaats)}${voorheen}</p>
+      <p class="vestiging__info">${esc(h.arenaTekst[taal])}</p>
+      <p class="vestiging__info">${esc(tijdenKort(taal))}</p>
+      <div class="knoppen">
+        <a class="knop veeg knop--rood" href="${arenaPagina}">${esc(h.arenaKnop[taal])}${icon.naar}</a>
+        <a class="knop veeg knop--lijn" href="${gegevens.telefoon.link}">${icon.tel}${esc(gegevens.telefoon.weergave)}</a>
+      </div>
+    </article>
+    <article class="vestiging" aria-labelledby="h-vijzel">
+      <h2 id="h-vijzel">${esc(v.naam)}</h2>
+      <p class="vestiging__adres">${esc(v.straat)}<br>${esc(v.postcode)} ${esc(v.plaats)}</p>
+      <div class="knoppen">
+        <a class="knop veeg knop--lijn" href="${vijzelLink}">${esc(h.vijzelKnop[taal])}${icon.naar}</a>
+      </div>
+    </article>
+  </div>
+</div>
+</section>
+</main>
+
+<footer class="voet">
+  <div class="wrap voet__in voet__in--hoofd">
+    <img class="voet__logo" src="${arena}images/logo-donker.png" alt="Asian Kitchen" width="110" height="120" loading="lazy">
+    <div class="voet__kol">
+      <p class="voet__naam">Asian Kitchen Arena</p>
+      <p>${esc(adresRegel)}<br><a href="${gegevens.telefoon.link}" class="tel">${esc(gegevens.telefoon.weergave)}</a></p>
+    </div>
+    <div class="voet__kol">
+      <p class="voet__naam">${esc(v.naam)}</p>
+      <p>${esc(v.straat)}, ${esc(v.postcode)} ${esc(v.plaats)}</p>
+    </div>
+    <div class="voet__kol">
+      <p><a href="${anderPad}" hreflang="${ander}" lang="${ander}">${esc(teksten.taalNaam[ander])}</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+`;
+}
+
 // ---------- schrijven ----------
 
 const versie = Date.now().toString(36);
@@ -552,9 +672,35 @@ await Promise.all([
   ),
 ]);
 
+// hoofdpagina (in de preview binnen OUT, anders in site-hoofdpagina/)
+if (!PREVIEW) await rm(OUT_HOOFD, { recursive: true, force: true });
+await mkdir(path.join(OUT_HOOFD, 'en'), { recursive: true });
+await Promise.all([
+  writeFile(path.join(OUT_HOOFD, 'index.html'), hoofdPagina('nl')),
+  writeFile(path.join(OUT_HOOFD, 'en/index.html'), hoofdPagina('en')),
+  ...(PREVIEW
+    ? []
+    : [
+        writeFile(
+          path.join(OUT_HOOFD, 'robots.txt'),
+          `User-agent: *\nAllow: /\n\nSitemap: ${gegevens.hoofdUrl}sitemap.xml\nSitemap: ${gegevens.websiteUrl}sitemap.xml\n`,
+        ),
+        writeFile(
+          path.join(OUT_HOOFD, 'sitemap.xml'),
+          `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${gegevens.hoofdUrl}</loc></url>
+  <url><loc>${gegevens.hoofdUrl}en/</loc></url>
+</urlset>
+`,
+        ),
+      ]),
+]);
+
 const bestanden = await readdir(OUT, { recursive: true });
 const g = alleGerechten('nl');
 const extras = categorieen.find((c) => c.id === 'extras');
 const dranken = categorieen.find((c) => c.id === 'dranken');
 console.log(`Klaar: ${g.length} gerechten, ${extras.vervangen.length + extras.erbij.length} extra's, ${dranken.items.length} drankregels.`);
 console.log(`${bestanden.length} bestanden in ${path.relative(ROOT, OUT) || '.'}${PREVIEW ? ' (preview: niet indexeren)' : ''}`);
+console.log(`Hoofdpagina asiankitchen.nl in ${path.relative(ROOT, OUT_HOOFD)}`);

@@ -35,4 +35,16 @@ export default {
 
   // Adres van de echte website (voor zoekmachines en deel-links). Eindigt op een /.
   websiteUrl: 'https://www.asiankitchen.nl/Arena/',
+
+  // Hoofdpagina asiankitchen.nl: kies Arena of Vijzel. Eindigt op een /.
+  hoofdUrl: 'https://www.asiankitchen.nl/',
+  // Vestiging Vijzel: alleen naam, adres en een knop naar de bestaande Vijzel-pagina
+  // (map Munt op de hosting; die pagina zelf blijft zoals hij is).
+  vijzel: {
+    naam: 'Vijzel',
+    straat: 'Vijzelstraat 5a',
+    postcode: '1017 HD',
+    plaats: 'Amsterdam',
+    pagina: 'Munt/#!/Home', // gezien vanaf de hoofdpagina, zoals de link op de huidige hoofdpagina
+  },
 };

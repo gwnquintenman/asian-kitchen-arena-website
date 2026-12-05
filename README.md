@@ -4,11 +4,18 @@ Informatiewebsite voor Asian Kitchen Arena (Johan Cruijff Boulevard 81, Amsterda
 afhalen, openingstijden, adres en "goed om te weten". In het Nederlands en Engels.
 Eerst ontworpen voor de telefoon, daarna voor tablet en computer.
 
-- **Preview:** https://gwnquintenman.github.io/asian-kitchen-arena-website/
-  (alleen om te bekijken; komt niet in Google)
-- **Kant-en-klare website:** de map `site/`. Dit is wat op de hosting moet.
-- **Downloadpakketten** (map `pakket/`): `upload-naar-hosting-Arena.zip` (alleen de website) en
-  `asian-kitchen-arena-website-bronbestanden.zip` (alles, ook de bronbestanden).
+Daarnaast staat hier ook de **hoofdpagina van asiankitchen.nl**: een korte pagina in dezelfde
+stijl waar je kiest tussen Arena (naar deze site) en Vijzel (naar de bestaande Vijzel-pagina,
+map `Munt` op de hosting, die zelf niet verandert).
+
+- **Preview Arena:** https://gwnquintenman.github.io/asian-kitchen-arena-website/
+- **Preview hoofdpagina:** https://gwnquintenman.github.io/asian-kitchen-arena-website/hoofdpagina/
+  (allebei alleen om te bekijken; komen niet in Google)
+- **Kant-en-klare website:** de map `site/` (= map `Arena` op de hosting) en de map
+  `site-hoofdpagina/` (= de hoofdmap van asiankitchen.nl).
+- **Downloadpakketten** (map `pakket/`): `upload-naar-hosting-Arena.zip`,
+  `upload-naar-hosting-hoofdpagina.zip` en `asian-kitchen-arena-website-bronbestanden.zip`
+  (alles, ook de bronbestanden).
 
 Het is een gewone informatiesite. Er is geen online bestellen, winkelmandje, betalen, bezorgen,
 reserveren, inloggen, contactformulier of menukaart-download. Wie wil bestellen, belt
@@ -32,6 +39,8 @@ reserveren, inloggen, contactformulier of menukaart-download. Wie wil bestellen,
 | Gerechten, nummers, prijzen, beschrijvingen, labels (halal kip, vegetarisch, varkensvlees, pepers) | `content/menu.mjs` |
 | Extra's en dranken | onderaan `content/menu.mjs` |
 | Telefoonnummer, adres, openingstijden, hoe laat de keuken sluit (`keuken`), routeknop | `content/gegevens.mjs` |
+| Hoofdpagina: adres van Vijzel en de link naar de Vijzel-pagina (`vijzel`) | `content/gegevens.mjs` |
+| Hoofdpagina: teksten (NL en EN) | `content/teksten.mjs`, onder `hoofd` |
 | Alle andere teksten (NL en EN naast elkaar), ook de vragen bij "Goed om te weten" | `content/teksten.mjs` |
 | Allergenen per gerecht (zodra de keuken ze heeft gecontroleerd) | `content/menu.mjs`, veld `allergenen` |
 | Foto's | `src/images/` (originelen in `bron/foto-origineel/`) |
@@ -53,14 +62,16 @@ Nodig: Node.js (staat al op deze computer). Er hoeft verder niets geïnstalleerd
 
 Doe dit pas als de preview is goedgekeurd.
 
-asiankitchen.nl staat bij **one.com**. Op de hosting staan naast elkaar:
-- de hoofdpagina (losse bestanden en de mappen `css`, `js`, `images`): **niet aanraken**;
-- de map `Munt`: de vestiging Vijzelstraat/Muntplein: **niet aanraken**;
-- de map `Arena`: alleen deze wordt vervangen.
+asiankitchen.nl staat bij **one.com**. In de hoofdmap van de hosting staan naast elkaar:
+- de map `Arena`: wordt vervangen door de nieuwe Arena-site (deel A);
+- de hoofdpagina, nu het bestand `index.php`: wordt vervangen door de nieuwe hoofdpagina (deel B);
+- de map `Munt`: de vestiging Vijzel (Vijzelstraat 5a): **niet aanraken**;
+- de mappen `css`, `js`, `images` en andere losse bestanden in de hoofdmap: **niet aanraken**.
 
-De nieuwe site gebruikt alleen bestanden in zijn eigen map. De hoofdpagina en Vijzel blijven
-dus precies hetzelfde. De link "Arena" op de hoofdpagina (`Arena/#!/Home`) komt gewoon
-bovenaan de nieuwe pagina uit.
+Vijzel blijft dus precies hetzelfde. Doe eerst deel A en daarna deel B: de nieuwe hoofdpagina
+gebruikt de letters, kleuren en foto's uit de nieuwe map `Arena`.
+
+### Deel A: de Arena-site
 
 Werkwijze: eerst de nieuwe site naast de oude zetten, testen, en dan twee mappen van naam
 wisselen. Zo is de Arena-pagina geen moment kapot en kun je altijd terug.
@@ -87,9 +98,27 @@ wisselen. Zo is de Arena-pagina geen moment kapot en kun je altijd terug.
 9. Alles goed? Verwijder na een paar dagen de map `Arena-oud` (de back-up staat op je
    computer). Zolang die map er staat, is de oude site nog te vinden op `/Arena-oud/`.
 
+### Deel B: de hoofdpagina asiankitchen.nl
+
+1. Doe eerst deel A.
+2. **Back-up:** download het bestand `index.php` uit de hoofdmap (waar `Arena` en `Munt` staan).
+3. Upload in de hoofdmap `pakket/upload-naar-hosting-hoofdpagina.zip` en pak het daar uit. Er
+   komen vier nieuwe dingen bij: `index.html`, de map `en`, `robots.txt` en `sitemap.xml`.
+   Er wordt niets overschreven. Daarna kan het zip-bestand op de server weg. (Staan ze in een
+   extra map, verplaats ze dan een niveau omhoog.)
+4. **Test** https://www.asiankitchen.nl/index.html: de knop bij Arena moet de nieuwe Arena-site
+   openen en "Naar Vijzel" de Vijzel-pagina.
+5. **Wissel:** hernoem `index.php` naar `index-oud.php`. Nu toont https://www.asiankitchen.nl/
+   de nieuwe hoofdpagina. (Zag je hem al na stap 3? Hernoem toch, dan is het zeker.)
+6. Controleer https://www.asiankitchen.nl/ en https://www.asiankitchen.nl/en/, en klik door
+   naar Arena en Vijzel. Ververs met Ctrl+F5 of open een nieuw tabblad.
+7. Iets mis? Hernoem `index-oud.php` terug naar `index.php` en verwijder `index.html`. Dan staat
+   de oude hoofdpagina er weer.
+8. De mappen `css`, `js` en `images` in de hoofdmap laat je staan.
+
 Geen Bestandsbeheer of lukt uitpakken niet? Pak het zip-bestand dan op je computer uit en zet
-de bestanden met FileZilla (SFTP, inloggegevens staan in het one.com-beheer) in `Arena-nieuw`.
-Of vraag de webbouwer/one.com om stap 3 t/m 6 te doen met dit zip-bestand.
+de bestanden met FileZilla (SFTP, inloggegevens staan in het one.com-beheer) op de juiste plek.
+Of vraag de webbouwer/one.com om deze stappen te doen met de twee zip-bestanden.
 
 Komt de site op een ander adres dan `https://www.asiankitchen.nl/Arena/`? Pas dan
 `websiteUrl` aan in `content/gegevens.mjs` en dubbelklik `bouw.cmd` voordat je uploadt.

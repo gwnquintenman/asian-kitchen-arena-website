@@ -1,5 +1,5 @@
 @echo off
-rem Bouwt de website opnieuw in de map "site" en controleert het menu tegen de pdf.
+rem Bouwt de website opnieuw (map "site" = Arena, map "site-hoofdpagina" = asiankitchen.nl) en controleert alles.
 cd /d "%~dp0"
 node build.mjs
 if errorlevel 1 goto einde

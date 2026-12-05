@@ -1083,6 +1083,95 @@ h2 {
   padding: 0.2rem 0;
 }
 
+/* ---------- hoofdpagina asiankitchen.nl: kies Arena of Vijzel ---------- */
+
+.hoofd__in {
+  display: grid;
+  gap: 1.75rem;
+}
+.hoofd h1 {
+  margin-top: 0;
+}
+.hoofd__foto {
+  order: 3;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: 0 auto;
+  animation: binnenkomen 700ms var(--ease-out) both;
+}
+.vestigingen {
+  display: grid;
+  gap: 1rem;
+}
+.vestiging {
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1.25rem 1.5rem;
+  background: var(--zwart-2);
+  border: 1px solid var(--lijn-donker);
+  border-top: 4px solid var(--rood);
+  border-radius: 8px;
+}
+.vestiging h2 {
+  font-size: clamp(2.2rem, 1.8rem + 1.5vw, 2.8rem);
+  line-height: 1;
+}
+.vestiging__adres {
+  margin-top: 0.8rem;
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+.vestiging__adres .adres__voorheen {
+  color: var(--grijs-op-donker);
+}
+.vestiging__info {
+  margin-top: 0.6rem;
+  color: var(--grijs-op-donker);
+  font-variant-numeric: tabular-nums;
+}
+.vestiging .knoppen {
+  margin-top: auto;
+  padding-top: 1.4rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .veeg:hover .i--naar {
+    transform: translateX(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hoofd__foto {
+    animation-name: binnenkomen-rustig;
+    animation-duration: 300ms;
+  }
+}
+@media (min-width: 600px) {
+  .vestigingen {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 900px) {
+  .hoofd__in {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: center;
+    column-gap: 3rem;
+    row-gap: 2.5rem;
+  }
+  .hoofd__kop {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hoofd__foto {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+  }
+  .vestigingen {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ---------- vanaf grotere telefoons en tablets ---------- */
 
 @media (min-width: 600px) {

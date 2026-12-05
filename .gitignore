@@ -3,3 +3,4 @@ pakket/
 node_modules/
 .DS_Store
 Thumbs.db
+_hosting-test/

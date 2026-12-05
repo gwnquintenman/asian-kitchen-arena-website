@@ -50,6 +50,22 @@ export default {
     },
   },
 
+  // hoofdpagina asiankitchen.nl (alle vestigingen)
+  hoofd: {
+    titel: { nl: 'Asian Kitchen Amsterdam | Arena en Vijzel', en: 'Asian Kitchen Amsterdam | Arena and Vijzel' },
+    beschrijving: {
+      nl: 'Asian Kitchen in Amsterdam: Arena aan de Johan Cruijff Boulevard en Vijzel aan de Vijzelstraat.',
+      en: 'Asian Kitchen in Amsterdam: Arena on Johan Cruijff Boulevard and Vijzel on Vijzelstraat.',
+    },
+    kop: { nl: 'Asian Kitchen in Amsterdam', en: 'Asian Kitchen in Amsterdam' },
+    lead: { nl: 'Kies je vestiging.', en: 'Choose your location.' },
+    arenaTekst: { nl: 'Telefonisch bestellen, zelf ophalen. Geen bezorging.', en: 'Order by phone, pick up yourself. No delivery.' },
+    arenaKnop: { nl: 'Menu en info', en: 'Menu and info' },
+    vijzelKnop: { nl: 'Naar Vijzel', en: 'Go to Vijzel' },
+    fotoAlt: { nl: 'Noedels met groenten in een Asian Kitchen-bakje', en: 'Noodles with vegetables in an Asian Kitchen box' },
+    overslaan: { nl: 'Direct naar de vestigingen', en: 'Skip to the locations' },
+  },
+
   menu: {
     titel: { nl: 'Menu', en: 'Menu' },
     uitleg: {

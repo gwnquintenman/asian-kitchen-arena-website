@@ -29,7 +29,7 @@ try {
   run('git', ['--work-tree', map, 'add', '-A'], tmp);
   run('git', ['-c', `user.name=${naam}`, '-c', `user.email=${mail}`, 'commit', '-q', '-m', `Preview van ${versie}`], tmp);
   run('git', ['push', '-q', '--force', remote, 'gh-pages'], tmp);
-  console.log(`\nPreview bijgewerkt (${versie}). Over ongeveer een minuut zichtbaar op:\n${URL}`);
+  console.log(`\nPreview bijgewerkt (${versie}). Over ongeveer een minuut zichtbaar op:\n${URL}  (Arena)\n${URL}hoofdpagina/  (hoofdpagina asiankitchen.nl)`);
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }

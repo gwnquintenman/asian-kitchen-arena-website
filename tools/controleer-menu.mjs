@@ -140,6 +140,45 @@ for (const taal of ['nl', 'en']) {
   }
 }
 
+// ---------- hoofdpagina asiankitchen.nl ----------
+// Echte site: site-hoofdpagina/ komt in de hoofdmap van de hosting, site/ in de map Arena.
+// Preview: de hoofdpagina staat in <map>/hoofdpagina/ en de Arena-site in <map>.
+const PREVIEW_MAP = mapIndex >= 0;
+const HOOFD = PREVIEW_MAP ? path.join(SITE, 'hoofdpagina') : path.resolve(ROOT, 'site-hoofdpagina');
+if (!existsSync(path.join(HOOFD, 'index.html'))) {
+  fout(`hoofdpagina ontbreekt (${path.relative(ROOT, HOOFD)}/index.html)`);
+} else {
+  for (const taal of ['nl', 'en']) {
+    const pagina = taal === 'nl' ? path.join(HOOFD, 'index.html') : path.join(HOOFD, 'en/index.html');
+    const html = await readFile(pagina, 'utf8');
+    const map = path.dirname(pagina);
+    const tel = [...html.matchAll(/href="tel:([^"]+)"/g)].map((m) => m[1]);
+    if (!tel.length || tel.some((t) => t !== '+31203657971')) fout(`[hoofd ${taal}] verkeerde tel-link`);
+    for (const tekst of ['Johan Cruijff Boulevard 81', '1101 DL', 'Vijzelstraat 5a', '1017 HD', '11:30–21:15', '13:00–20:45']) {
+      if (!html.includes(tekst)) fout(`[hoofd ${taal}] '${tekst}' ontbreekt`);
+    }
+    if (!/href="[^"]*Munt\/#!\/Home"/.test(html)) fout(`[hoofd ${taal}] knop naar Vijzel (Munt/#!/Home) ontbreekt`);
+    if (html.includes('21:00')) fout(`[hoofd ${taal}] 21:00 staat op de hoofdpagina`);
+    for (const woord of ['winkelmand', 'shopping cart', 'checkout', 'inloggen', 'log in', '<form', '<dialog', '.pdf']) {
+      if (html.toLowerCase().includes(woord)) fout(`[hoofd ${taal}] bevat '${woord}'`);
+    }
+    // elke eigen link moet naar een bestaand bestand wijzen (Arena/ = de map site/)
+    let n = 0;
+    for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (/^(https?:|tel:|mailto:|#)/.test(ref) || ref.includes('Munt/')) continue;
+      let doel = path.resolve(map, ref.split(/[?#]/)[0]);
+      if (!PREVIEW_MAP) {
+        const arenaMap = path.join(HOOFD, 'Arena');
+        if (doel === arenaMap || doel.startsWith(arenaMap + path.sep)) doel = path.join(SITE, path.relative(arenaMap, doel));
+      }
+      if (ref.endsWith('/') || ref === './' || ref === '../') doel = path.join(doel, 'index.html');
+      n++;
+      if (!existsSync(doel)) fout(`[hoofd ${taal}] link '${ref}' wijst naar niets`);
+    }
+    ok.push(`[hoofd ${taal}] Arena en Vijzel met adres, tel-link en ${n} eigen links die allemaal bestaan`);
+  }
+}
+
 // kruiscontrole met de eerdere import in Asian Kitchen OS (als die op deze computer staat)
 const OS = process.env.AK_OS_MENU_DATA || path.resolve(ROOT, '../AK/asian-kitchen-os/packages/database/src/seed/menu-data.ts');
 if (existsSync(OS)) {
