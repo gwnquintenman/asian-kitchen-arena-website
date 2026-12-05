@@ -31,7 +31,7 @@ reserveren, inloggen, contactformulier of menukaart-download. Wie wil bestellen,
 |---|---|
 | Gerechten, nummers, prijzen, beschrijvingen, labels (halal kip, vegetarisch, varkensvlees, pepers) | `content/menu.mjs` |
 | Extra's en dranken | onderaan `content/menu.mjs` |
-| Telefoonnummer, adres, openingstijden, routeknop | `content/gegevens.mjs` |
+| Telefoonnummer, adres, openingstijden, hoe laat de keuken sluit (`keuken`), routeknop | `content/gegevens.mjs` |
 | Alle andere teksten (NL en EN naast elkaar), ook de vragen bij "Goed om te weten" | `content/teksten.mjs` |
 | Allergenen per gerecht (zodra de keuken ze heeft gecontroleerd) | `content/menu.mjs`, veld `allergenen` |
 | Foto's | `src/images/` (originelen in `bron/foto-origineel/`) |

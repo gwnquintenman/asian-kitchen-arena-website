@@ -45,6 +45,8 @@ for (const c of categorieen) {
 for (const regel of gegevens.openingstijden) {
   for (const d of regel.dagen) if (!DAGEN.includes(d)) fouten.push(`openingstijden: onbekende dag '${d}'`);
   if (!/^\d\d:\d\d$/.test(regel.open) || !/^\d\d:\d\d$/.test(regel.dicht)) fouten.push('openingstijden: gebruik uu:mm, bijv. 11:30');
+  if (regel.keuken && !/^\d\d:\d\d$/.test(regel.keuken)) fouten.push('openingstijden: keuken als uu:mm, bijv. 21:00');
+  if (regel.keuken && regel.keuken > regel.dicht) fouten.push(`openingstijden: keuken (${regel.keuken}) sluit na de zaak (${regel.dicht})`);
 }
 if (fouten.length) {
   console.error('\nDe website is NIET gebouwd. Los eerst dit op:\n');
@@ -84,18 +86,24 @@ function metBelLink(tekst) {
 
 function tijdenPerDag() {
   const perDag = {};
-  for (const regel of gegevens.openingstijden) for (const d of regel.dagen) perDag[d] = { open: regel.open, dicht: regel.dicht };
+  for (const regel of gegevens.openingstijden) for (const d of regel.dagen) perDag[d] = { open: regel.open, dicht: regel.dicht, keuken: regel.keuken || null };
   return perDag;
 }
 
+function dagenKort(r, taal) {
+  const kort = (d) => teksten.dagen[d][taal].slice(0, 2).toLowerCase();
+  return r.dagen.length > 1 ? `${kort(r.dagen[0])}–${kort(r.dagen.at(-1))}` : kort(r.dagen[0]);
+}
+
 function tijdenKort(taal) {
-  return gegevens.openingstijden
-    .map((r) => {
-      const kort = (d) => teksten.dagen[d][taal].slice(0, 2).toLowerCase();
-      const dagen = r.dagen.length > 1 ? `${kort(r.dagen[0])}–${kort(r.dagen.at(-1))}` : kort(r.dagen[0]);
-      return `${dagen} ${r.open}–${r.dicht}`;
-    })
-    .join(' · ');
+  return gegevens.openingstijden.map((r) => `${dagenKort(r, taal)} ${r.open}–${r.dicht}`).join(' · ');
+}
+
+// zonder JavaScript (en heel even tijdens het laden): "keuken sluit ma–za 21:00 · zo 20:30"
+function keukenKort(taal) {
+  const regels = gegevens.openingstijden.filter((r) => r.keuken);
+  if (!regels.length) return '';
+  return `${teksten.hero.keukenKort[taal]} ${regels.map((r) => `${dagenKort(r, taal)} ${r.keuken}`).join(' · ')}`;
 }
 
 // ---------- iconen (klein, inline, één stijl) ----------
@@ -276,7 +284,7 @@ function heroHtml(taal) {
       <a class="knop veeg knop--lijn" href="${gegevens.telefoon.link}">${icon.tel}${esc(T(h.belKnop, taal))}</a>
     </div>
     <ul class="hero__feiten">${feiten}</ul>
-    <p class="hero__vandaag"><span data-vandaag>${esc(tijdenKort(taal))}</span> <span class="hero__route">· <a href="${gegevens.routeLink}" target="_blank" rel="noopener">${esc(h.route[taal])}</a></span></p>
+    <p class="hero__vandaag"><span data-vandaag>${esc(tijdenKort(taal))}</span>${keukenKort(taal) ? `<br class="hero__breuk"><span class="hero__keuken"><span class="hero__sep"> · </span><span data-keuken>${esc(keukenKort(taal))}</span></span>` : ''} <span class="hero__route">· <a href="${gegevens.routeLink}" target="_blank" rel="noopener">${esc(h.route[taal])}</a></span></p>
   </div>
   <div class="hero__fotos" role="img" aria-label="${esc(h.fotoAlt[taal])}">
 ${fotos}
@@ -429,6 +437,7 @@ function paginaData(taal) {
     tekst: {
       vandaagOpen: teksten.hero.vandaag[taal],
       vandaagDicht: teksten.hero.vandaagDicht[taal],
+      keuken: teksten.hero.keuken[taal],
     },
   }).replace(/</g, '\\u003c');
 }

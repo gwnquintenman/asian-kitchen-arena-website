@@ -32,6 +32,8 @@ const PDF_EXTRAS = [2.5, 2.5, 3.5, 5.5, 5.5, 4.0, 4.5, 4.5, 4.0, 2.5];
 // Dranken in volgorde; frisdrankgroep (Coca-Cola t/m Spa) als één regel van € 3,50
 const PDF_DRANKEN = [3.5, 4.5, 4.5, 4.5, 8.0, 4.5, 5.5, 5.5, 3.5, 3.5];
 const TIJDEN = { ma: '11:30–21:15', di: '11:30–21:15', wo: '11:30–21:15', do: '11:30–21:15', vr: '11:30–21:15', za: '11:30–21:15', zo: '13:00–20:45' };
+// keuken sluit (opgegeven door de eigenaar op 2026-12-05, staat niet op de pdf)
+const KEUKEN = { ma: '21:00', di: '21:00', wo: '21:00', do: '21:00', vr: '21:00', za: '21:00', zo: '20:30' };
 
 // controlepunten uit de opdracht
 const CONTROLE = { '2a': 13.0, '2b': 13.0, '3a': 14.0, '3b': 14.0, '4a': 15.0, '4b': 15.0, '19': 13.5, '25': 15.5, '31': 17.5, '16a': 18.5 };
@@ -116,7 +118,17 @@ for (const taal of ['nl', 'en']) {
     if (!rij || !rij[0].includes(tijd)) fout(`[${taal}] openingstijd ${dag} is niet ${tijd}`);
   }
   if (!html.includes('12:00')) fout(`[${taal}] uitzondering voetbal zondag 12:00 ontbreekt`);
-  if (html.includes('21:00')) fout(`[${taal}] oude sluitingstijd 21:00 staat nog op de site`);
+  // keuken: per dag in de paginadata en kort in de bovenkant (zonder JavaScript)
+  const paginaData = JSON.parse(html.match(/<script type="application\/json" id="pagina-data">([\s\S]*?)<\/script>/)[1]);
+  for (const [dag, tijd] of Object.entries(KEUKEN)) {
+    if (paginaData.tijden[dag]?.keuken !== tijd) fout(`[${taal}] keuken ${dag} sluit niet om ${tijd}`);
+  }
+  const keukenKort = html.match(/<span data-keuken>([^<]*)<\/span>/);
+  if (!keukenKort || !keukenKort[1].includes('21:00') || !keukenKort[1].includes('20:30')) fout(`[${taal}] keukentijden ontbreken bovenaan`);
+  // 21:00 mag alleen als keukentijd voorkomen, nooit als sluitingstijd van de zaak (die is 21:15)
+  const zonderKeuken = html.replace(/<script type="application\/json" id="pagina-data">[\s\S]*?<\/script>/, '').replace(/<span data-keuken>[^<]*<\/span>/, '');
+  if (zonderKeuken.includes('21:00')) fout(`[${taal}] 21:00 staat op de site als sluitingstijd (de zaak sluit 21:15; alleen de keuken om 21:00)`);
+  ok.push(`[${taal}] keuken sluit ma–za 21:00 en zo 20:30, alleen bij de keukentijd`);
   ok.push(`[${taal}] ${tel.length} tel-links naar +31203657971, adres, routelink en openingstijden kloppen`);
 
   // verboden onderdelen en beweringen die de zaak niet heeft bevestigd

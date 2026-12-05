@@ -18,6 +18,15 @@
   var vandaagEl = document.querySelector('[data-vandaag]');
   var t = data.tijden[dag];
   if (vandaagEl) vandaagEl.textContent = t ? data.tekst.vandaagOpen + ' ' + t.open + '–' + t.dicht : data.tekst.vandaagDicht;
+  var keukenEl = document.querySelector('[data-keuken]');
+  if (keukenEl) {
+    if (t && t.keuken) keukenEl.textContent = data.tekst.keuken + ' ' + t.keuken;
+    else {
+      keukenEl.parentNode.hidden = true;
+      var breuk = document.querySelector('.hero__breuk');
+      if (breuk) breuk.hidden = true;
+    }
+  }
 
   // ---------- menu in tabbladen ----------
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));

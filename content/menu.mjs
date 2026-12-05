@@ -2,7 +2,7 @@
 // Bron: de menukaart-pdf (bron/menukaart-origineel.pdf). Bij twijfel is die pdf leidend.
 //
 // Prijzen staan in euro's met een punt: 13.5 betekent € 13,50.
-// Nummers zijn tekst ('2a', '22'): dat zijn de nummers die klanten aan de telefoon noemen.
+// Nummers zijn tekst ('2a', '22'): dezelfde nummers als op de menukaart (klanten mogen ze noemen, het hoeft niet).
 // Labels: 'halal-kip', 'vegetarisch', 'varkensvlees'. Peper: 1 of 2 zoals op de menukaart.
 // Allergenen: null = nog niet gecontroleerd. Pas invullen als de keuken het heeft gecontroleerd,
 // bijvoorbeeld allergenen: ['gluten', 'soja'] (namen: zie 'allergenen' in content/teksten.mjs).

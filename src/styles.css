@@ -419,8 +419,20 @@ ol {
   margin-top: 0.9rem;
   color: var(--grijs-op-donker);
 }
-.hero__route {
+.hero__route,
+.hero__keuken {
   white-space: nowrap;
+}
+/* telefoon: keukentijd op een eigen regel (zonder punt ervoor); breder: alles op één regel */
+@media (max-width: 29.99em) {
+  .hero__sep {
+    display: none;
+  }
+}
+@media (min-width: 30em) {
+  .hero__breuk {
+    display: none;
+  }
 }
 .hero__vandaag a {
   color: var(--wit);

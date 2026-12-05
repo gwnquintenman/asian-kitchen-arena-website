@@ -22,9 +22,10 @@ export default {
   routeLink: 'https://www.google.com/maps/dir/?api=1&destination=Asian+Kitchen%2C+Johan+Cruijff+Boulevard+81%2C+1101+DL+Amsterdam',
 
   // Openingstijden. Dagen: ma di wo do vr za zo. Tijden als 'uu:mm'.
+  // keuken = hoe laat de keuken sluit (staat bovenaan de pagina bij "Vandaag open").
   openingstijden: [
-    { dagen: ['ma', 'di', 'wo', 'do', 'vr', 'za'], open: '11:30', dicht: '21:15' },
-    { dagen: ['zo'], open: '13:00', dicht: '20:45' },
+    { dagen: ['ma', 'di', 'wo', 'do', 'vr', 'za'], open: '11:30', dicht: '21:15', keuken: '21:00' },
+    { dagen: ['zo'], open: '13:00', dicht: '20:45', keuken: '20:30' },
   ],
   // Uitzondering die bij zondag wordt getoond.
   uitzondering: {
