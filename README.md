@@ -39,6 +39,7 @@ reserveren, inloggen, contactformulier of menukaart-download. Wie wil bestellen,
 | Gerechten, nummers, prijzen, beschrijvingen, labels (halal kip, vegetarisch, varkensvlees, pepers) | `content/menu.mjs` |
 | Extra's en dranken | onderaan `content/menu.mjs` |
 | Telefoonnummer, adres, openingstijden, hoe laat de keuken sluit (`keuken`), routeknop | `content/gegevens.mjs` |
+| Tijdelijke sluiting van Arena (of `null` om uit te schakelen) | `content/gegevens.mjs`, onder `sluiting` |
 | Hoofdpagina: adres van Vijzel en de link naar de Vijzel-pagina (`vijzel`) | `content/gegevens.mjs` |
 | Hoofdpagina: teksten (NL en EN) | `content/teksten.mjs`, onder `hoofd` |
 | Alle andere teksten (NL en EN naast elkaar), ook de vragen bij "Goed om te weten" | `content/teksten.mjs` |
@@ -58,6 +59,18 @@ het menu tegen de pdf. Staat er "Alles klopt.", dan is het goed. Als de menukaar
 Je kunt dit ook aan Claude vragen.
 
 Nodig: Node.js (staat al op deze computer). Er hoeft verder niets geïnstalleerd te worden.
+
+## Tijdelijke sluiting van Arena
+
+De melding verschijnt vanaf 17 december 2026 op de Arena-pagina en bij Arena op de
+vestigingskeuze. Alleen de Arena-pagina opent een pop-up, één keer per tabblad als
+sessieopslag beschikbaar is. Van 20 december 2026 t/m 5 januari 2027 toont de pagina
+‘Vandaag gesloten’. Op 6 januari verdwijnt de melding automatisch. De Amsterdamse
+datum telt, ook als de bezoeker in het buitenland is.
+
+De datums in `content/gegevens.mjs` bepalen ook de tekst in beide talen. De bouw
+neemt `src/sluiting.css` en `src/sluiting.js` op in de vier HTML-bestanden. Bij een
+wijziging van alleen de melding volstaat het om die vier bestanden te vervangen.
 
 ## Eén ontwerpwijziging terugdraaien
 

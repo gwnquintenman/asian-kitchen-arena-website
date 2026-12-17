@@ -1,0 +1,51 @@
+.sluiting {
+  border-left: 3px solid var(--rood);
+  padding-left: .85rem;
+  margin-top: 1rem;
+  color: var(--grijs-op-donker);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.sluiting strong { display: block; color: var(--wit); font-weight: 600; }
+.tijden .sluiting { margin-bottom: 1.5rem; }
+.voet .sluiting { margin-top: 0; }
+#arena-sluiting:not([open]) { display: none; }
+#arena-sluiting {
+  width: min(27rem, 100% - 2rem);
+  max-width: none;
+  padding: clamp(1.25rem, 6vw, 2rem);
+  border: 0;
+  border-top: 5px solid var(--rood);
+  border-radius: 10px;
+  background: var(--creme);
+  color: var(--inkt);
+  box-shadow: 0 20px 70px #0005;
+}
+#arena-sluiting::backdrop { background: rgb(12 9 8 / 74%); }
+html:has(#arena-sluiting[open]) { overflow: hidden; }
+#sluiting-naam {
+  margin-right: 2rem;
+  color: var(--rood-donker);
+  font: 600 .875rem/1.3 var(--tekst);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+#sluiting-titel { margin: .45rem 0 1rem; font-size: clamp(2.2rem, 9vw, 3rem); }
+#sluiting-tekst { font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+#sluiting-tekst strong { font-weight: 600; }
+#sluiting-tekst strong:first-child { display: block; margin-bottom: .65rem; }
+#arena-sluiting .knop { width: 100%; margin-top: 1.5rem; }
+#arena-sluiting .knop:hover { background: var(--rood-donker); }
+.sluiting-kruis {
+  position: absolute;
+  top: .375rem;
+  right: .375rem;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: 400 1.8rem/1 var(--tekst);
+  cursor: pointer;
+}

@@ -33,6 +33,13 @@ export default {
     en: 'On Sundays with a football match we open at 12:00.',
   },
 
+  // Alleen Arena, lokale kalenderdagen in Amsterdam. Zet op null om uit te schakelen.
+  sluiting: {
+    aankondiging: '2026-12-17',
+    vanaf: '2026-12-20',
+    totEnMet: '2027-01-05',
+  },
+
   // Adres van de echte website (voor zoekmachines en deel-links). Eindigt op een /.
   websiteUrl: 'https://www.asiankitchen.nl/Arena/',
 

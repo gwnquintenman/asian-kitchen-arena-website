@@ -120,6 +120,43 @@ function keukenKort(taal) {
   return `${teksten.hero.keukenKort[taal]} ${regels.map((r) => `${dagenKort(r, taal)} ${r.keuken}`).join(' · ')}`;
 }
 
+// Tijdelijke uitzondering voor Arena. Alle onderdelen zitten in de vier HTML-pagina's.
+const sluiting = gegevens.sluiting;
+const sluitingCss = sluiting ? await readFile(path.join(ROOT, 'src/sluiting.css'), 'utf8') : '';
+const sluitingJs = sluiting ? await readFile(path.join(ROOT, 'src/sluiting.js'), 'utf8') : '';
+
+function sluitingHtml(taal, popup = false) {
+  if (!sluiting) return '';
+  const { aankondiging, vanaf, totEnMet } = sluiting;
+  if (!(aankondiging <= vanaf && vanaf <= totEnMet)) throw new Error('Controleer de datums van de sluiting.');
+  const nl = taal === 'nl';
+  const datum = new Intl.DateTimeFormat(nl ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const begin = datum.format(Date.parse(vanaf));
+  const eind = datum.format(Date.parse(totEnMet));
+  const open = datum.format(Date.parse(totEnMet) + 86400000);
+  const periode = nl ? `${begin} t/m ${eind}` : `${begin} to ${eind} inclusive`;
+  if (!popup) {
+    const kort = nl ? `Gesloten van ${periode}.` : `Closed from ${periode}.`;
+    const weerOpen = nl ? `Vanaf ${open} weer open.` : `We reopen on ${open}.`;
+    return `<p class="sluiting" hidden><strong>${kort}</strong> ${weerOpen}</p>`;
+  }
+  const bericht = nl
+    ? `Wij zijn gesloten van <strong>${periode}.</strong> Vanaf <strong>${open}</strong> heten wij u weer van harte welkom!`
+    : `We’re closed from <strong>${periode}.</strong> We look forward to welcoming you back on <strong>${open}</strong>!`;
+  return `<dialog id="arena-sluiting" aria-labelledby="sluiting-naam sluiting-titel" aria-describedby="sluiting-tekst" autofocus closedby="any">
+  <p id="sluiting-naam">${esc(gegevens.naam)}</p>
+  <h2 id="sluiting-titel">${nl ? 'Feestdagen' : 'Holiday closure'}</h2>
+  <p id="sluiting-tekst">${bericht}</p>
+  <button type="button" class="knop knop--rood">${nl ? 'Begrepen' : 'Got it'}</button>
+  <button type="button" class="sluiting-kruis" aria-label="${nl ? 'Sluiten' : 'Close'}">×</button>
+</dialog>`;
+}
+
+function sluitingScript(taal) {
+  if (!sluiting) return '';
+  return `<script data-melding="${sluiting.aankondiging}" data-vanaf="${sluiting.vanaf}" data-tm="${sluiting.totEnMet}" data-dicht="${esc(teksten.hero.vandaagDicht[taal])}">${sluitingJs}</script>`;
+}
+
 // ---------- iconen (klein, inline, één stijl) ----------
 
 const icon = {
@@ -284,6 +321,7 @@ function heroHtml(taal) {
       <a class="knop veeg knop--lijn" href="${gegevens.telefoon.link}">${icon.tel}${esc(T(h.belKnop, taal))}</a>
     </div>
     <ul class="hero__feiten">${feiten}</ul>
+    ${sluitingHtml(taal)}
     <p class="hero__vandaag"><span data-vandaag>${esc(tijdenKort(taal))}</span>${keukenKort(taal) ? `<br class="hero__breuk"><span class="hero__keuken"><span class="hero__sep"> · </span><span data-keuken>${esc(keukenKort(taal))}</span></span>` : ''} <span class="hero__route">· <a href="${gegevens.routeLink}" target="_blank" rel="noopener">${esc(h.route[taal])}</a></span>${zondag}</p>
   </div>
   <div class="hero__fotos" role="img" aria-label="${esc(h.fotoAlt[taal])}">
@@ -348,9 +386,10 @@ function tijdenHtml(taal) {
   return `<section class="tijden" id="tijden" aria-labelledby="h-tijden">
 <div class="wrap">
   <h2 id="h-tijden">${esc(t.titel[taal])}</h2>
+  ${sluitingHtml(taal)}
   <div class="tijden__grid">
     <div>
-      <h3>${esc(t.tijdenTitel[taal])}</h3>
+      <h3 data-regulier="${taal === 'nl' ? 'Reguliere openingstijden' : 'Regular opening hours'}">${esc(t.tijdenTitel[taal])}</h3>
       <table class="tijden__tabel"><caption class="vh">${esc(t.tijdenTitel[taal])}</caption><tbody>${rijen}</tbody></table>
       ${gegevens.openingstijden.some((r) => r.keuken) ? `<p class="tijden__keuken">${esc(t.keukenNoot[taal])}</p>` : ''}
     </div>
@@ -405,6 +444,13 @@ function jsonLd(taal) {
     servesCuisine: ['Asian', 'Chinese'],
     priceRange: '€',
     acceptsReservations: false,
+    specialOpeningHoursSpecification: sluiting ? {
+      '@type': 'OpeningHoursSpecification',
+      validFrom: sluiting.vanaf,
+      validThrough: sluiting.totEnMet,
+      opens: '00:00',
+      closes: '00:00',
+    } : undefined,
     openingHoursSpecification: gegevens.openingstijden.map((r) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: r.dagen.map((d) => dagMap[d]),
@@ -479,6 +525,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel=
 <link rel="preload" href="${pre}fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${pre}fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${pre}assets/styles.css?v=${versie}">
+${sluiting ? `<style>${sluitingCss}</style>` : ''}
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">${jsonLd(taal)}</script>
 </head>
@@ -510,7 +557,8 @@ ${main}
       <p>${esc(adresRegel)}<br><a href="${gegevens.telefoon.link}" class="tel">${esc(gegevens.telefoon.weergave)}</a></p>
     </div>
     <div class="voet__kol">
-      <p>${esc(tijdenKort(taal))}<br>${esc(gegevens.uitzondering[taal])}</p>
+      <p data-rooster>${esc(tijdenKort(taal))}<br>${esc(gegevens.uitzondering[taal])}</p>
+      ${sluitingHtml(taal)}
     </div>
     <div class="voet__kol">
       <p><a href="#menu">${esc(teksten.nav.menu[taal])}</a><br><a href="${anderPad}" hreflang="${ander}" lang="${ander}">${esc(teksten.taalNaam[ander])}</a></p>
@@ -520,6 +568,8 @@ ${main}
 
 <script type="application/json" id="pagina-data">${paginaData(taal)}</script>
 <script src="${pre}assets/app.js?v=${versie}" defer></script>
+${sluitingHtml(taal, true)}
+${sluitingScript(taal)}
 </body>
 </html>
 `;
@@ -571,6 +621,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel=
 <link rel="preload" href="${arena}fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${arena}fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${arena}assets/styles.css?v=${versie}">
+${sluiting ? `<style>${sluitingCss}</style>` : ''}
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">${ld}</script>
 </head>
@@ -596,7 +647,8 @@ ${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel=
       <h2 id="h-arena">Arena</h2>
       <p class="vestiging__adres">${esc(gegevens.adres.straat)}<br>${esc(gegevens.adres.postcode)} ${esc(gegevens.adres.plaats)}${voorheen}</p>
       <p class="vestiging__info">${esc(h.arenaTekst[taal])}</p>
-      <p class="vestiging__info">${esc(tijdenKort(taal))}</p>
+      <p class="vestiging__info" data-rooster>${esc(tijdenKort(taal))}</p>
+      ${sluitingHtml(taal)}
       <div class="knoppen">
         <a class="knop veeg knop--rood" href="${arenaPagina}">${esc(h.arenaKnop[taal])}${icon.naar}</a>
         <a class="knop veeg knop--lijn" href="${gegevens.telefoon.link}">${icon.tel}${esc(gegevens.telefoon.weergave)}</a>
@@ -630,6 +682,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel=
     </div>
   </div>
 </footer>
+${sluitingScript(taal)}
 </body>
 </html>
 `;

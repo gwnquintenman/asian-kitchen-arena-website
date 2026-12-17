@@ -20,7 +20,59 @@
 <link rel="apple-touch-icon" href="Arena/images/apple-touch-icon.png">
 <link rel="preload" href="Arena/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Arena/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="Arena/assets/styles.css?v=mxrifnzz">
+<link rel="stylesheet" href="Arena/assets/styles.css?v=mxrk1qi6">
+<style>.sluiting {
+  border-left: 3px solid var(--rood);
+  padding-left: .85rem;
+  margin-top: 1rem;
+  color: var(--grijs-op-donker);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.sluiting strong { display: block; color: var(--wit); font-weight: 600; }
+.tijden .sluiting { margin-bottom: 1.5rem; }
+.voet .sluiting { margin-top: 0; }
+#arena-sluiting:not([open]) { display: none; }
+#arena-sluiting {
+  width: min(27rem, 100% - 2rem);
+  max-width: none;
+  padding: clamp(1.25rem, 6vw, 2rem);
+  border: 0;
+  border-top: 5px solid var(--rood);
+  border-radius: 10px;
+  background: var(--creme);
+  color: var(--inkt);
+  box-shadow: 0 20px 70px #0005;
+}
+#arena-sluiting::backdrop { background: rgb(12 9 8 / 74%); }
+html:has(#arena-sluiting[open]) { overflow: hidden; }
+#sluiting-naam {
+  margin-right: 2rem;
+  color: var(--rood-donker);
+  font: 600 .875rem/1.3 var(--tekst);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+#sluiting-titel { margin: .45rem 0 1rem; font-size: clamp(2.2rem, 9vw, 3rem); }
+#sluiting-tekst { font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+#sluiting-tekst strong { font-weight: 600; }
+#sluiting-tekst strong:first-child { display: block; margin-bottom: .65rem; }
+#arena-sluiting .knop { width: 100%; margin-top: 1.5rem; }
+#arena-sluiting .knop:hover { background: var(--rood-donker); }
+.sluiting-kruis {
+  position: absolute;
+  top: .375rem;
+  right: .375rem;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: 400 1.8rem/1 var(--tekst);
+  cursor: pointer;
+}
+</style>
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Asian Kitchen","url":"https://www.asiankitchen.nl/","logo":"https://www.asiankitchen.nl/Arena/images/icon-512.png"}</script>
 </head>
@@ -46,7 +98,8 @@
       <h2 id="h-arena">Arena</h2>
       <p class="vestiging__adres">Johan Cruijff Boulevard 81<br>1101 DL Amsterdam<span class="adres__voorheen">(voorheen Arena Boulevard)</span></p>
       <p class="vestiging__info">Telefonisch bestellen, zelf ophalen. Geen bezorging.</p>
-      <p class="vestiging__info">ma–za 11:30–21:15 · zo 13:00–20:45</p>
+      <p class="vestiging__info" data-rooster>ma–za 11:30–21:15 · zo 13:00–20:45</p>
+      <p class="sluiting" hidden><strong>Gesloten van 20 december t/m 5 januari.</strong> Vanaf 6 januari weer open.</p>
       <div class="knoppen">
         <a class="knop veeg knop--rood" href="Arena/">Menu en info<svg class="i i--naar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="knop veeg knop--lijn" href="tel:+31203657971"><svg class="i i--tel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>020 365 7971</a>
@@ -80,5 +133,51 @@
     </div>
   </div>
 </footer>
+<script data-melding="2026-12-17" data-vanaf="2026-12-20" data-tm="2027-01-05" data-dicht="Vandaag gesloten">(function () {
+  'use strict';
+  const { melding, vanaf, tm, dicht } = document.currentScript.dataset;
+  const datum = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' });
+  const vandaag = () => datum.format(new Date()); // jjjj-mm-dd
+  const dag = vandaag();
+  if (dag < melding || dag > tm) return;
+
+  const gesloten = dag >= vanaf;
+  document.querySelectorAll('.sluiting').forEach(el => { el.hidden = false; });
+  if (gesloten) document.querySelector('[data-rooster]').hidden = true;
+
+  // Ververs een open tab alleen bij het begin of einde van de sluiting.
+  function controleerDatum() {
+    if (document.hidden) return;
+    const nu = vandaag();
+    if (nu > tm || (!gesloten && nu >= vanaf)) location.reload();
+  }
+  document.addEventListener('visibilitychange', controleerDatum);
+  window.addEventListener('pageshow', controleerDatum);
+  window.setInterval(controleerDatum, 60000);
+
+  const dialoog = document.getElementById('arena-sluiting');
+  if (!dialoog) return; // vestigingskeuze
+  const kop = document.querySelector('[data-regulier]');
+  kop.textContent = kop.dataset.regulier;
+
+  // Pas de gewone dagweergave pas aan nadat app.js het weekrooster heeft ingevuld.
+  if (gesloten) document.addEventListener('DOMContentLoaded', function () {
+    document.querySelector('[data-vandaag]').textContent = dicht;
+    document.querySelectorAll('.hero__keuken, .hero__breuk, [data-uitzondering]').forEach(el => { el.hidden = true; });
+    document.querySelector('.tijden__tabel .is-vandaag')?.classList.remove('is-vandaag');
+  });
+
+  if (!dialoog.showModal) return;
+  const sleutel = 'arena-sluiting-' + vanaf;
+  try {
+    if (sessionStorage.getItem(sleutel)) return;
+  } catch { /* Opslag kan geblokkeerd zijn. */ }
+  dialoog.querySelectorAll('button').forEach(knop => knop.addEventListener('click', () => dialoog.close()));
+  dialoog.showModal();
+  try {
+    sessionStorage.setItem(sleutel, '1');
+  } catch { /* De melding werkt ook zonder opslag. */ }
+})();
+</script>
 </body>
 </html>

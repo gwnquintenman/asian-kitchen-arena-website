@@ -8,6 +8,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import gegevens from '../content/gegevens.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // --map: een andere gebouwde map controleren dan site/
@@ -138,9 +139,20 @@ for (const taal of ['nl', 'en']) {
   ok.push(`[${taal}] keuken sluit ma–za 21:00 en zo 20:30 (een kwartier voor sluitingstijd), 21:00 alleen bij de keukentijd`);
   ok.push(`[${taal}] ${tel.length} tel-links naar +31203657971, adres, routelink en openingstijden kloppen`);
 
+  // Alleen de bevestigde sluitingsmelding op de Arena-pagina mag een dialoog openen.
+  const titel = taal === 'nl' ? 'Feestdagen' : 'Holiday closure';
+  const dialoog = '<dialog id="arena-sluiting"';
+  const kop = `<h2 id="sluiting-titel">${titel}</h2>`;
+  let controle = html;
+  if (gegevens.sluiting) {
+    if (!html.includes(dialoog) || !html.includes(kop) || !html.includes('<p class="sluiting" hidden>')) {
+      fout(`[${taal}] sluitingsmelding ontbreekt`);
+    }
+    controle = html.replace(dialoog, '').replace(kop, '');
+  }
   // verboden onderdelen en beweringen die de zaak niet heeft bevestigd
   for (const woord of ['winkelmand', 'shopping cart', 'checkout', 'inloggen', 'log in', 'bezorgkosten', '<form', 'open keuken', 'open kitchen', 'feestdag', 'kung pao', '<dialog', '.pdf']) {
-    if (html.toLowerCase().includes(woord)) fout(`[${taal}] bevat '${woord}'`);
+    if (controle.toLowerCase().includes(woord)) fout(`[${taal}] bevat '${woord}'`);
   }
 }
 
@@ -163,6 +175,13 @@ if (!existsSync(path.join(HOOFD, 'index.html'))) {
     }
     if (!/href="[^"]*Munt\/#!\/Home"/.test(html)) fout(`[hoofd ${taal}] knop naar Vijzel (Munt/#!/Home) ontbreekt`);
     if (html.includes('21:00')) fout(`[hoofd ${taal}] 21:00 staat op de hoofdpagina`);
+    if (gegevens.sluiting) {
+      const artikelen = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/g) ?? [];
+      const metMelding = artikelen.filter(el => el.includes('class="sluiting"'));
+      if (metMelding.length !== 1 || !metMelding[0].includes('aria-labelledby="h-arena"')) {
+        fout(`[hoofd ${taal}] alleen Arena hoort een sluitingsmelding te hebben`);
+      }
+    }
     for (const woord of ['winkelmand', 'shopping cart', 'checkout', 'inloggen', 'log in', '<form', '<dialog', '.pdf']) {
       if (html.toLowerCase().includes(woord)) fout(`[hoofd ${taal}] bevat '${woord}'`);
     }
