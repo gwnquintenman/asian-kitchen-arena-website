@@ -1,0 +1,15 @@
+/* 06 · Gerechtfoto's en de nummers op de menukaart. */
+@media screen {
+  .hero__fotos { aspect-ratio: 1 / .855; }
+  .hf--40 { width: 49%; left: 0; top: 1%; }
+  .hf--22 { width: 53.5%; right: 0; top: 16%; }
+  .hf--39 { width: 48%; left: 1%; bottom: 2%; }
+  .hero__fotos .badge {
+    width: clamp(2.6rem, 11vw, 3.25rem);
+    height: clamp(2.6rem, 11vw, 3.25rem);
+    font-size: clamp(1.05rem, 4.4vw, 1.3rem);
+  }
+  .hf--40 .badge { top: 8%; left: 3%; }
+  .hf--22 .badge { bottom: 5%; right: 3%; }
+  .hf--39 .badge { top: 25%; right: 10%; }
+}

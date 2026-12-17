@@ -1,0 +1,33 @@
+/* 02 · Legenda. Iedere uitleg blijft bij het bijbehorende label. */
+@media screen {
+  .menu { padding-top: clamp(2rem, 5vw, 4rem); }
+  .menu .sectiekop__tekst { margin-top: .55rem; line-height: 1.45; }
+  .menu__meta { margin-top: .65rem; line-height: 1.45; }
+  .menu__meta a { display: inline-block; }
+  .legenda {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--lijn);
+    gap: .55rem 1.25rem;
+    max-width: none;
+  }
+  .legenda__uitleg { line-height: 1.35; text-wrap: pretty; }
+  .legenda__tags { gap: .25rem; }
+  .legenda .tag { padding: .18rem .48rem; }
+  .legenda li { gap: .35rem; }
+}
+@media screen and (max-width: 899px) {
+  .legenda li {
+    display: grid;
+    grid-template-columns: 7.7rem minmax(0, 1fr);
+    column-gap: .85rem;
+  }
+  .legenda .tag { font-size: .84rem; }
+  .legenda__uitleg { font-size: .92rem; }
+}
+@media screen and (min-width: 580px) and (max-width: 899px) {
+  .legenda li { grid-template-columns: 13rem minmax(0, 1fr); }
+}
+@media screen and (min-width: 900px) {
+  .legenda { grid-template-columns: 1fr 1.3fr 1.1fr 1fr; }
+}

@@ -1,0 +1,70 @@
+/* 03 · Menucategorieën. Het script voegt de pijlen alleen bij deze optie toe. */
+.tabs { --tabpijlen: 1; }
+.tabbalk { display: contents; }
+.tabpijl { display: none; }
+@media screen and (max-width: 899px) {
+  .tabbalk {
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: calc(var(--kop-h) + 5px);
+    z-index: 20;
+    background: var(--creme);
+    margin: .65rem -1rem 0;
+    padding: .3rem .3rem;
+    border-bottom: 1px solid var(--lijn);
+  }
+  .tabbalk .tabs {
+    flex: 1;
+    min-width: 0;
+    gap: .35rem;
+    padding: .4rem .2rem;
+    margin: 0;
+    scroll-padding-inline: .2rem;
+  }
+  .tabbalk .tab {
+    min-height: 44px;
+    font-size: 1.06rem;
+    padding-inline: .8rem;
+  }
+  .tabbalk .tab:focus-visible, .tabpijl:focus-visible { outline-offset: -3px; outline-color: var(--rood); }
+  .tabbalk .tab[aria-selected="true"]:focus-visible { outline-color: var(--wit); outline-offset: -5px; }
+  .tabpijl {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 46px;
+    flex-shrink: 0;
+    background: transparent;
+    border: 0;
+    color: var(--inkt);
+    cursor: pointer;
+  }
+  .tabpijl::before {
+    content: "";
+    width: .62rem;
+    height: .62rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .tabpijl:first-child::before { transform: rotate(-135deg); }
+  .tabpijl:disabled { color: #bfb4a9; cursor: default; }
+  .js .menu .rij, .js .menu .paneel, .js .menu .paneel a {
+    scroll-margin-top: calc(var(--kop-h) + 5.4rem);
+  }
+}
+@media screen and (min-width: 600px) and (max-width: 899px) {
+  .tabbalk { margin-inline: -1.5rem; }
+}
+@media screen and (min-width: 900px) {
+  .tabs { gap: .5rem; margin-top: 1.4rem; }
+  .tab { font-size: 1.1rem; padding-inline: clamp(.55rem, 1.08vw, 1rem); }
+}
+@media screen and (min-width: 900px) and (max-width: 1023px) {
+  .tabs { gap: .35rem; }
+  .tab { font-size: 1.04rem; padding-inline: .58rem; }
+  .kop__nav { margin-right: 0; }
+  .kop__nav a { font-size: 1.02rem; padding-inline: .45rem; }
+  .kop__bel { padding-inline: .65rem; white-space: nowrap; }
+}

@@ -1,0 +1,34 @@
+/* 05 · Vestigingen. Twee compacte keuzes, met meer ruimte voor de gegevens van Arena. */
+@media screen {
+  .hoofd__in { row-gap: 1.5rem; }
+  .hoofd .hero__lead { margin-top: .65rem; }
+  .vestiging { padding: 1.25rem; }
+  .vestiging__adres { margin-top: .6rem; }
+  .vestiging__info { margin-top: .5rem; line-height: 1.4; text-wrap: pretty; }
+  .vestiging__info + .vestiging__info { margin-top: .18rem; }
+  .vestiging .knoppen { margin-top: 0; padding-top: 1.15rem; gap: .65rem; }
+  .vestiging .knop { min-height: 48px; }
+}
+@media screen and (max-width: 359px) {
+  .vestiging__info + .vestiging__info { font-size: .95rem; }
+}
+@media screen and (max-width: 749px) {
+  .hoofd { padding-block: 1.6rem 2rem; }
+  .vestigingen { grid-template-columns: 1fr; gap: .85rem; }
+  .vestiging { padding: 1rem; }
+  .vestiging .knop { padding-inline: .65rem; font-size: 1.03rem; gap: .4rem; flex: 1 0 auto; }
+  .vestiging__adres { font-size: 1.075rem; line-height: 1.35; }
+  .vestiging .knoppen { padding-top: 1rem; }
+  .hoofd__foto { max-width: 200px; }
+}
+@media screen and (min-width: 750px) {
+  .vestigingen { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: 1.5rem; }
+  .vestiging { padding: 1.6rem; }
+  .vestiging:first-child .knop { padding-inline: 1rem; }
+  .vestiging:last-child .knop { width: 100%; justify-content: space-between; }
+}
+@media screen and (min-width: 900px) {
+  .hoofd { padding-block: 3rem 4rem; }
+  .hoofd__in { row-gap: 2rem; }
+  .hoofd__foto { max-width: 300px; }
+}

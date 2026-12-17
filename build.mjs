@@ -8,7 +8,7 @@
 //   node build.mjs --url https://...  -> ander webadres voor zoekmachines en deel-links
 // Geen extra pakketten nodig: alleen Node.js.
 
-import { writeFile, mkdir, cp, rm, readdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp, rm, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import gegevens from './content/gegevens.mjs';
 import teksten from './content/teksten.mjs';
 import { categorieen, alleGerechten } from './content/menu.mjs';
+import ontwerp from './content/ontwerp.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -638,6 +639,14 @@ ${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel=
 
 const versie = Date.now().toString(36);
 
+// Eén stylesheet voor beide sites. Elke optie staat los van de basis en de andere opties.
+const stijlen = ['styles.css'];
+for (const [naam, aan] of Object.entries(ontwerp)) {
+  if (typeof aan !== 'boolean') throw new Error(`Ontwerp: kies true of false voor ${naam}`);
+  if (aan) stijlen.push(`ontwerp/${naam}.css`);
+}
+const css = await Promise.all(stijlen.map((f) => readFile(path.join(ROOT, 'src', f), 'utf8')));
+
 await rm(OUT, { recursive: true, force: true });
 await mkdir(path.join(OUT, 'en'), { recursive: true });
 await mkdir(path.join(OUT, 'assets'), { recursive: true });
@@ -654,7 +663,7 @@ await mkdir(path.join(OUT, 'fonts'));
 await Promise.all([
   ...AFBEELDINGEN.map((f) => cp(path.join(ROOT, 'src/images', f), path.join(OUT, 'images', f))),
   ...LETTERS.map((f) => cp(path.join(ROOT, 'src/fonts', f), path.join(OUT, 'fonts', f))),
-  cp(path.join(ROOT, 'src/styles.css'), path.join(OUT, 'assets/styles.css')),
+  writeFile(path.join(OUT, 'assets/styles.css'), css.join('\n')),
   cp(path.join(ROOT, 'src/app.js'), path.join(OUT, 'assets/app.js')),
   writeFile(path.join(OUT, 'index.html'), pagina('nl')),
   writeFile(path.join(OUT, 'en/index.html'), pagina('en')),

@@ -1,0 +1,29 @@
+/* 04 · Lijst. De prijs blijft rechts staan, ook als de naam doorloopt. */
+@media screen {
+  .panelen { margin-top: 1.1rem; }
+  .paneel__intro, .paneel__noot { line-height: 1.45; }
+  .paneel__noot { margin-top: .4rem; }
+  .paneel__intro + .lijst, .paneel__noot + .lijst { margin-top: 1rem; }
+  .groep:first-of-type { margin-top: 1.25rem; }
+  .paneel__titel + .groep { margin-top: 0; }
+  .groep + .groep { margin-top: 1.8rem; }
+  .groep__titel { font-size: 1.55rem; margin-bottom: .65rem; }
+  .lijst { border-color: #c8b9ac; }
+  .rij { padding-block: 1rem; align-items: baseline; }
+  .rij__nr { font-size: 1.38rem; font-variant-numeric: tabular-nums; }
+  .rij__naam { line-height: 1.3; text-wrap: pretty; }
+  .rij__stip { border-width: 1px; border-color: #a79587; }
+  .rij__prijs, .extra__prijs { font-size: 1.25rem; }
+  .rij__inhoud, .extra__keuzes { margin-top: .25rem; line-height: 1.45; font-size: 1rem; }
+  .rij__tags { margin-top: .45rem; gap: .35rem .45rem; }
+  .rij__tags .tag { padding: .15rem .5rem; }
+  .extra { padding-block: .75rem; }
+}
+@media screen and (max-width: 599px) {
+  .rij { grid-template-columns: 2rem minmax(0, 1fr); column-gap: .35rem; padding-block: .85rem; }
+  .rij__kop { justify-content: space-between; gap: .65rem; }
+  .rij__kop .rij__stip { display: none; }
+  .rij__naam { min-width: 0; }
+  .rij__inhoud { line-height: 1.4; }
+  .rij__tags .tag { font-size: .84rem; }
+}

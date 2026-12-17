@@ -44,7 +44,8 @@ reserveren, inloggen, contactformulier of menukaart-download. Wie wil bestellen,
 | Alle andere teksten (NL en EN naast elkaar), ook de vragen bij "Goed om te weten" | `content/teksten.mjs` |
 | Allergenen per gerecht (zodra de keuken ze heeft gecontroleerd) | `content/menu.mjs`, veld `allergenen` |
 | Foto's | `src/images/` (originelen in `bron/foto-origineel/`) |
-| Kleuren en opmaak | `src/styles.css` |
+| Basisopmaak | `src/styles.css` |
+| Zes losse ontwerpkeuzes | `content/ontwerp.mjs` en de bijbehorende bestanden in `src/ontwerp/` |
 
 Voorbeelden (let op: een punt, geen komma):
 - Prijs van nr. 15 naar € 20,00: zoek `gerecht('15', 19.5,` en maak er `gerecht('15', 20.0,` van.
@@ -57,6 +58,28 @@ het menu tegen de pdf. Staat er "Alles klopt.", dan is het goed. Als de menukaar
 Je kunt dit ook aan Claude vragen.
 
 Nodig: Node.js (staat al op deze computer). Er hoeft verder niets geïnstalleerd te worden.
+
+## Eén ontwerpwijziging terugdraaien
+
+Open [content/ontwerp.mjs](content/ontwerp.mjs). Zet alleen de gewenste keuze van `true` op
+`false`. Sla op en dubbelklik `bouw.cmd`. Met `true` zet je de wijziging weer aan.
+
+| Keuze | Wat verandert |
+|---|---|
+| 01-mobiel | Compactere bovenkant van Arena op de telefoon |
+| 02-legenda | Uitlijning van de labels en de uitleg erboven in het menu |
+| 03-tabbladen | Menubalk met pijlen die op kleine schermen onder de kopbalk blijft staan |
+| 04-gerechten | Tussenruimte en uitlijning van gerechten, prijzen en labels |
+| 05-vestigingen | Verdeling van de ruimte tussen Arena en Vijzel op de hoofdpagina |
+| 06-fotos | Positie en grootte van de drie gerechten en de rode nummers bovenaan |
+
+Met alle zes op `false` krijg je de vormgeving van [993180c](https://github.com/gwnquintenman/asian-kitchen-arena-website/commit/993180c877be7da90220760ea613133feee8f343) terug.
+Het menu, de talen en de zondagmelding blijven bij iedere combinatie hetzelfde.
+De bouw voegt alleen de gekozen stijlen toe aan `site/assets/styles.css`. De pijlen worden
+alleen actief als de stijl voor tabbladen aanstaat. De hoofdpagina gebruikt dezelfde stylesheet.
+Na een nieuwe bouw bevatten de HTML-bestanden een nieuwe versie van de verwijzing naar de
+stylesheet. Neem bij het uploaden ook de nieuwe HTML van beide talen en beide pagina's mee.
+De bouw verandert de website op one.com niet.
 
 ## Op de bestaande hosting zetten
 
