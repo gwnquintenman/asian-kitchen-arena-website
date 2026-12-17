@@ -18,6 +18,9 @@
   var vandaagEl = document.querySelector('[data-vandaag]');
   var t = data.tijden[dag];
   if (vandaagEl) vandaagEl.textContent = t ? data.tekst.vandaagOpen + ' ' + t.open + '–' + t.dicht : data.tekst.vandaagDicht;
+  // Zonder JavaScript staat de uitzondering bij het hele weekrooster.
+  var uitzondering = document.querySelector('[data-uitzondering]');
+  if (uitzondering) uitzondering.hidden = !t || dag !== uitzondering.dataset.uitzondering;
   var keukenEl = document.querySelector('[data-keuken]');
   if (keukenEl) {
     if (t && t.keuken) keukenEl.textContent = data.tekst.keuken + ' ' + t.keuken;

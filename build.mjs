@@ -259,6 +259,7 @@ ${inhoud}
 function heroHtml(taal) {
   const h = teksten.hero;
   const feiten = h.feiten[taal].map((f) => `<li>${esc(f)}</li>`).join('');
+  const zondag = gegevens.uitzondering ? `<span data-uitzondering="zo"><br>${esc(gegevens.uitzondering[taal])}</span>` : '';
   const fotos = [
     ['40', 'nr-40-groot.webp', 661, 526],
     ['22', 'nr-22-groot.webp', 637, 652],
@@ -282,7 +283,7 @@ function heroHtml(taal) {
       <a class="knop veeg knop--lijn" href="${gegevens.telefoon.link}">${icon.tel}${esc(T(h.belKnop, taal))}</a>
     </div>
     <ul class="hero__feiten">${feiten}</ul>
-    <p class="hero__vandaag"><span data-vandaag>${esc(tijdenKort(taal))}</span>${keukenKort(taal) ? `<br class="hero__breuk"><span class="hero__keuken"><span class="hero__sep"> · </span><span data-keuken>${esc(keukenKort(taal))}</span></span>` : ''} <span class="hero__route">· <a href="${gegevens.routeLink}" target="_blank" rel="noopener">${esc(h.route[taal])}</a></span></p>
+    <p class="hero__vandaag"><span data-vandaag>${esc(tijdenKort(taal))}</span>${keukenKort(taal) ? `<br class="hero__breuk"><span class="hero__keuken"><span class="hero__sep"> · </span><span data-keuken>${esc(keukenKort(taal))}</span></span>` : ''} <span class="hero__route">· <a href="${gegevens.routeLink}" target="_blank" rel="noopener">${esc(h.route[taal])}</a></span>${zondag}</p>
   </div>
   <div class="hero__fotos" role="img" aria-label="${esc(h.fotoAlt[taal])}">
 ${fotos}

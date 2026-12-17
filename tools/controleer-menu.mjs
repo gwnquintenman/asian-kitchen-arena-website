@@ -117,7 +117,11 @@ for (const taal of ['nl', 'en']) {
     const rij = html.match(new RegExp(`<tr data-dag="${dag}">[\\s\\S]*?</tr>`));
     if (!rij || !rij[0].includes(tijd)) fout(`[${taal}] openingstijd ${dag} is niet ${tijd}`);
   }
-  if (!html.includes('12:00')) fout(`[${taal}] uitzondering voetbal zondag 12:00 ontbreekt`);
+  const zondagNoot = html.match(/<tr data-dag="zo">[\s\S]*?<span class="tijden__noot">([^<]+)<\/span>/)?.[1];
+  const bovenaan = html.match(/<p class="hero__vandaag">([\s\S]*?)<\/p>/)?.[1];
+  if (!zondagNoot?.includes('12:00') || !bovenaan?.includes(`<span data-uitzondering="zo"><br>${zondagNoot}</span>`)) {
+    fout(`[${taal}] uitzondering voetbal zondag 12:00 ontbreekt bovenaan of wijkt af van de openingstijden`);
+  }
   // keuken: per dag in de paginadata en kort in de bovenkant (zonder JavaScript)
   const paginaData = JSON.parse(html.match(/<script type="application\/json" id="pagina-data">([\s\S]*?)<\/script>/)[1]);
   for (const [dag, tijd] of Object.entries(KEUKEN)) {
