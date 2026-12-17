@@ -34,6 +34,37 @@
   // ---------- menu in tabbladen ----------
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var panelen = Array.prototype.slice.call(document.querySelectorAll('.paneel'));
+  var tablijst = document.querySelector('.tabs');
+  var tabbalk;
+  // De pijlen verplaatsen alleen de lijst. Tabtoetsen en vegen blijven gewoon werken.
+  if (tablijst && getComputedStyle(tablijst).getPropertyValue('--tabpijlen').trim() === '1') {
+    tabbalk = document.createElement('div');
+    tabbalk.className = 'tabbalk';
+    tablijst.before(tabbalk);
+    var en = document.documentElement.lang === 'en';
+    var links = maakPijl(-1, en ? 'Scroll categories left' : 'Categorieën naar links schuiven');
+    var rechts = maakPijl(1, en ? 'Scroll categories right' : 'Categorieën naar rechts schuiven');
+    tabbalk.append(links, tablijst, rechts);
+    tablijst.addEventListener('scroll', werkPijlenBij, { passive: true });
+    window.addEventListener('resize', werkPijlenBij);
+    if (document.fonts) document.fonts.ready.then(werkPijlenBij);
+    werkPijlenBij();
+  }
+
+  function maakPijl(richting, label) {
+    var knop = document.createElement('button');
+    knop.type = 'button';
+    knop.className = 'tabpijl';
+    knop.setAttribute('aria-label', label);
+    knop.addEventListener('click', function () {
+      tablijst.scrollBy({ left: richting * tablijst.clientWidth * 0.75, behavior: minderBeweging.matches ? 'auto' : 'smooth' });
+    });
+    return knop;
+  }
+  function werkPijlenBij() {
+    links.disabled = tablijst.scrollLeft < 1;
+    rechts.disabled = tablijst.scrollLeft + tablijst.clientWidth >= tablijst.scrollWidth - 1;
+  }
 
   panelen.forEach(function (p) {
     p.setAttribute('role', 'tabpanel');
@@ -44,6 +75,8 @@
 
   function kies(id, focus) {
     var gevonden = false;
+    var vast = tabbalk && getComputedStyle(tabbalk).position === 'sticky';
+    var terug = vast && panelen[0].parentNode.getBoundingClientRect().top < tabbalk.getBoundingClientRect().bottom;
     tabs.forEach(function (tab) {
       var aan = tab.id === 'tab-' + id;
       if (aan) gevonden = true;
@@ -55,6 +88,7 @@
     if (!gevonden) return false;
     panelen.forEach(function (p) {
       p.hidden = p.getAttribute('data-paneel') !== id;
+      if (terug && !p.hidden) p.scrollIntoView({ block: 'start' });
     });
     return true;
   }
@@ -84,7 +118,8 @@
     var paneel = doel.closest('.paneel');
     if (paneel) {
       kies(paneel.getAttribute('data-paneel'));
-      if (scroll) (doel === paneel ? document.querySelector('.tabs') : doel).scrollIntoView({ block: 'start' });
+      var vast = tabbalk && getComputedStyle(tabbalk).position === 'sticky';
+      if (scroll) (doel === paneel && !vast ? tablijst : doel).scrollIntoView({ block: 'start' });
     }
     if (doel.tagName === 'DETAILS') {
       doel.open = true;

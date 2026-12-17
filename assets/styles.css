@@ -1318,3 +1318,239 @@ h2 {
     color: #000;
   }
 }
+
+/* 01 · Bovenkant Arena. De twee acties blijven naast elkaar als daar ruimte voor is. */
+@media screen and (max-width: 899px) {
+  .hero:not(.hoofd) { padding: 1.5rem 0 2rem; }
+  .hero__in { gap: 1.25rem; }
+  .hero__tekst h1 { margin-top: .45rem; }
+  .hero__tekst .hero__lead {
+    margin-top: .85rem;
+    font-size: 1.075rem;
+    line-height: 1.42;
+    text-wrap: pretty;
+  }
+  .hero__tekst .knoppen { margin-top: 1.1rem; gap: .55rem; }
+  .hero__feiten {
+    margin-top: 1rem;
+    gap: .3rem 1rem;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .hero__feiten li { gap: .4rem; }
+  .hero__feiten li::before { width: 6px; height: 6px; }
+  .hero__vandaag {
+    margin-top: .8rem;
+    font-size: 1rem;
+    line-height: 1.42;
+    font-variant-numeric: tabular-nums;
+    text-wrap: pretty;
+  }
+  .hero__vandaag [data-vandaag] { color: var(--wit); font-weight: 600; }
+  .hero__vandaag a { padding-block: .2rem; }
+}
+@media screen and (max-width: 599px) {
+  .hero__tekst .knop {
+    flex: 1 0 auto;
+    font-size: clamp(1rem, 4.35vw, 1.15rem);
+    min-height: 48px;
+    gap: .35rem;
+    padding-inline: .5rem;
+    letter-spacing: .015em;
+  }
+  .hero__feiten { display: grid; grid-template-columns: auto 1fr; }
+  .hero__feiten li:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
+}
+@media screen and (max-width: 379px) {
+  .hero__tekst .knop--lijn .i { display: none; }
+}
+@media screen and (max-width: 359px) {
+  .hero__tekst .knop { padding-inline: .3rem; }
+  .hero__tekst .knop--rood .i { display: none; }
+}
+
+/* 02 · Legenda. Iedere uitleg blijft bij het bijbehorende label. */
+@media screen {
+  .menu { padding-top: clamp(2rem, 5vw, 4rem); }
+  .menu .sectiekop__tekst { margin-top: .55rem; line-height: 1.45; }
+  .menu__meta { margin-top: .65rem; line-height: 1.45; }
+  .menu__meta a { display: inline-block; }
+  .legenda {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--lijn);
+    gap: .55rem 1.25rem;
+    max-width: none;
+  }
+  .legenda__uitleg { line-height: 1.35; text-wrap: pretty; }
+  .legenda__tags { gap: .25rem; }
+  .legenda .tag { padding: .18rem .48rem; }
+  .legenda li { gap: .35rem; }
+}
+@media screen and (max-width: 899px) {
+  .legenda li {
+    display: grid;
+    grid-template-columns: 7.7rem minmax(0, 1fr);
+    column-gap: .85rem;
+  }
+  .legenda .tag { font-size: .84rem; }
+  .legenda__uitleg { font-size: .92rem; }
+}
+@media screen and (min-width: 580px) and (max-width: 899px) {
+  .legenda li { grid-template-columns: 13rem minmax(0, 1fr); }
+}
+@media screen and (min-width: 900px) {
+  .legenda { grid-template-columns: 1fr 1.3fr 1.1fr 1fr; }
+}
+
+/* 03 · Menucategorieën. Het script voegt de pijlen alleen bij deze optie toe. */
+.tabs { --tabpijlen: 1; }
+.tabbalk { display: contents; }
+.tabpijl { display: none; }
+@media screen and (max-width: 899px) {
+  .tabbalk {
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: calc(var(--kop-h) + 5px);
+    z-index: 20;
+    background: var(--creme);
+    margin: .65rem -1rem 0;
+    padding: .3rem .3rem;
+    border-bottom: 1px solid var(--lijn);
+  }
+  .tabbalk .tabs {
+    flex: 1;
+    min-width: 0;
+    gap: .35rem;
+    padding: .4rem .2rem;
+    margin: 0;
+    scroll-padding-inline: .2rem;
+  }
+  .tabbalk .tab {
+    min-height: 44px;
+    font-size: 1.06rem;
+    padding-inline: .8rem;
+  }
+  .tabbalk .tab:focus-visible, .tabpijl:focus-visible { outline-offset: -3px; outline-color: var(--rood); }
+  .tabbalk .tab[aria-selected="true"]:focus-visible { outline-color: var(--wit); outline-offset: -5px; }
+  .tabpijl {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 46px;
+    flex-shrink: 0;
+    background: transparent;
+    border: 0;
+    color: var(--inkt);
+    cursor: pointer;
+  }
+  .tabpijl::before {
+    content: "";
+    width: .62rem;
+    height: .62rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .tabpijl:first-child::before { transform: rotate(-135deg); }
+  .tabpijl:disabled { color: #bfb4a9; cursor: default; }
+  .js .menu .rij, .js .menu .paneel, .js .menu .paneel a {
+    scroll-margin-top: calc(var(--kop-h) + 5.4rem);
+  }
+}
+@media screen and (min-width: 600px) and (max-width: 899px) {
+  .tabbalk { margin-inline: -1.5rem; }
+}
+@media screen and (min-width: 900px) {
+  .tabs { gap: .5rem; margin-top: 1.4rem; }
+  .tab { font-size: 1.1rem; padding-inline: clamp(.55rem, 1.08vw, 1rem); }
+}
+@media screen and (min-width: 900px) and (max-width: 1023px) {
+  .tabs { gap: .35rem; }
+  .tab { font-size: 1.04rem; padding-inline: .58rem; }
+  .kop__nav { margin-right: 0; }
+  .kop__nav a { font-size: 1.02rem; padding-inline: .45rem; }
+  .kop__bel { padding-inline: .65rem; white-space: nowrap; }
+}
+
+/* 04 · Lijst. De prijs blijft rechts staan, ook als de naam doorloopt. */
+@media screen {
+  .panelen { margin-top: 1.1rem; }
+  .paneel__intro, .paneel__noot { line-height: 1.45; }
+  .paneel__noot { margin-top: .4rem; }
+  .paneel__intro + .lijst, .paneel__noot + .lijst { margin-top: 1rem; }
+  .groep:first-of-type { margin-top: 1.25rem; }
+  .paneel__titel + .groep { margin-top: 0; }
+  .groep + .groep { margin-top: 1.8rem; }
+  .groep__titel { font-size: 1.55rem; margin-bottom: .65rem; }
+  .lijst { border-color: #c8b9ac; }
+  .rij { padding-block: 1rem; align-items: baseline; }
+  .rij__nr { font-size: 1.38rem; font-variant-numeric: tabular-nums; }
+  .rij__naam { line-height: 1.3; text-wrap: pretty; }
+  .rij__stip { border-width: 1px; border-color: #a79587; }
+  .rij__prijs, .extra__prijs { font-size: 1.25rem; }
+  .rij__inhoud, .extra__keuzes { margin-top: .25rem; line-height: 1.45; font-size: 1rem; }
+  .rij__tags { margin-top: .45rem; gap: .35rem .45rem; }
+  .rij__tags .tag { padding: .15rem .5rem; }
+  .extra { padding-block: .75rem; }
+}
+@media screen and (max-width: 599px) {
+  .rij { grid-template-columns: 2rem minmax(0, 1fr); column-gap: .35rem; padding-block: .85rem; }
+  .rij__kop { justify-content: space-between; gap: .65rem; }
+  .rij__kop .rij__stip { display: none; }
+  .rij__naam { min-width: 0; }
+  .rij__inhoud { line-height: 1.4; }
+  .rij__tags .tag { font-size: .84rem; }
+}
+
+/* 05 · Vestigingen. Twee compacte keuzes, met meer ruimte voor de gegevens van Arena. */
+@media screen {
+  .hoofd__in { row-gap: 1.5rem; }
+  .hoofd .hero__lead { margin-top: .65rem; }
+  .vestiging { padding: 1.25rem; }
+  .vestiging__adres { margin-top: .6rem; }
+  .vestiging__info { margin-top: .5rem; line-height: 1.4; text-wrap: pretty; }
+  .vestiging__info + .vestiging__info { margin-top: .18rem; }
+  .vestiging .knoppen { margin-top: 0; padding-top: 1.15rem; gap: .65rem; }
+  .vestiging .knop { min-height: 48px; }
+}
+@media screen and (max-width: 359px) {
+  .vestiging__info + .vestiging__info { font-size: .95rem; }
+}
+@media screen and (max-width: 749px) {
+  .hoofd { padding-block: 1.6rem 2rem; }
+  .vestigingen { grid-template-columns: 1fr; gap: .85rem; }
+  .vestiging { padding: 1rem; }
+  .vestiging .knop { padding-inline: .65rem; font-size: 1.03rem; gap: .4rem; flex: 1 0 auto; }
+  .vestiging__adres { font-size: 1.075rem; line-height: 1.35; }
+  .vestiging .knoppen { padding-top: 1rem; }
+  .hoofd__foto { max-width: 200px; }
+}
+@media screen and (min-width: 750px) {
+  .vestigingen { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: 1.5rem; }
+  .vestiging { padding: 1.6rem; }
+  .vestiging:first-child .knop { padding-inline: 1rem; }
+  .vestiging:last-child .knop { width: 100%; justify-content: space-between; }
+}
+@media screen and (min-width: 900px) {
+  .hoofd { padding-block: 3rem 4rem; }
+  .hoofd__in { row-gap: 2rem; }
+  .hoofd__foto { max-width: 300px; }
+}
+
+/* 06 · Gerechtfoto's en de nummers op de menukaart. */
+@media screen {
+  .hero__fotos { aspect-ratio: 1 / .855; }
+  .hf--40 { width: 49%; left: 0; top: 1%; }
+  .hf--22 { width: 53.5%; right: 0; top: 16%; }
+  .hf--39 { width: 48%; left: 1%; bottom: 2%; }
+  .hero__fotos .badge {
+    width: clamp(2.6rem, 11vw, 3.25rem);
+    height: clamp(2.6rem, 11vw, 3.25rem);
+    font-size: clamp(1.05rem, 4.4vw, 1.3rem);
+  }
+  .hf--40 .badge { top: 8%; left: 3%; }
+  .hf--22 .badge { bottom: 5%; right: 3%; }
+  .hf--39 .badge { top: 25%; right: 10%; }
+}
